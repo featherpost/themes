@@ -23,9 +23,9 @@ a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}:is(
 .icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.wrap{width:min(1160px,100% - 48px);margin-inline:auto}.narrow{max-width:700px}
 /* Masthead: the logo on a coaster, like a shop sign */
 .mast{text-align:center;padding-bottom:24px}.cover img{width:100%;height:clamp(260px,29vw,400px);object-fit:cover}
-.brand{display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none;padding-top:18px}
+.brand{display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none;padding-top:18px;max-width:calc(100% - 40px)}
 .coaster{display:grid;place-items:center;flex:none;width:58px;height:58px;padding:11px;border-radius:50%;background:#fff;border:3px solid var(--red)}.coaster img{width:100%;height:100%;object-fit:contain}
-.name{font:800 30px/1.1 var(--ui);letter-spacing:-.02em}.mast:not(.home){padding-bottom:16px}
+.name{font:800 30px/1.1 var(--ui);letter-spacing:-.02em;min-width:0;max-width:100%}.mast:not(.home){padding-bottom:16px}
 .home .brand{flex-direction:column;gap:12px}.home:not(.bare):not(.no-logo) .brand{position:relative;margin-top:-84px;padding-top:0}.home .coaster{width:152px;height:152px;padding:30px;border-width:5px;box-shadow:0 0 0 8px var(--bg)}.home .name{font-size:clamp(48px,6.4vw,84px);line-height:1}
 .desc{margin:12px auto 0;padding-inline:20px;max-width:46ch;color:var(--soft);font-size:18px}
 .mast.bare{background:var(--steel);padding-block:56px 48px}
@@ -78,13 +78,13 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 .preview-banner{margin:24px 0;padding:12px 16px;border-radius:6px;background:#ffd04a;color:#1c1c1c;font-weight:600}
 .kind{padding:0 9px;border:1px solid currentColor;border-radius:99px;font-size:13px}.empty{padding:56px 0;color:var(--soft)}
 .button[aria-disabled]{cursor:default}.paging{display:flex;justify-content:center;gap:12px}
-.toc-level-3{margin-left:18px}h1,h2,h3,.name,b{overflow-wrap:break-word}
+.toc-level-3{margin-left:18px}h1,h2,h3,.name,b{overflow-wrap:break-word}.name{overflow-wrap:anywhere}
 .at-top{object-position:center top}.at-bottom{object-position:center bottom}
 .framed .fp-html-frame{border:1px solid var(--line)}.prose :is(h2,h3,h4){scroll-margin-top:76px}
 @media(max-width:1000px){.post{grid-template-columns:minmax(0,700px);justify-content:center}.toc.ticket{display:none}.toc-m{display:block;background:var(--steel);border-radius:4px;padding:0 18px;margin-bottom:28px}.toc-m summary{padding:13px 0;font-weight:700;cursor:pointer}.toc-m ol{padding-bottom:12px}}
 @media(max-width:860px){.menu{grid-template-columns:1fr}.tickets{gap:16px}}
 @media(max-width:760px){.tickets{grid-template-columns:1fr;gap:24px}.wrap{width:calc(100% - 32px)}.nav .wrap{justify-content:space-between;gap:0;width:100%;padding:0 4px}.nav a{padding:0 14px}
-.cover img{height:210px}.home:not(.bare):not(.no-logo) .brand{margin-top:-62px}.home .coaster{width:112px;height:112px;padding:22px;border-width:4px}.desc{font-size:16px;margin-top:8px}.mast{padding-bottom:18px}.name{font-size:26px}.coaster{width:48px;height:48px;padding:9px}.mast:not(.home) .brand{padding-top:12px}.mast:not(.home){padding-bottom:10px}
+.cover img{height:210px}.home:not(.bare):not(.no-logo) .brand{margin-top:-62px}.home .coaster{width:112px;height:112px;padding:22px;border-width:4px}.desc{font-size:16px;margin-top:8px}.mast{padding-bottom:18px}.name{font-size:26px}.home .name{font-size:clamp(36px,12vw,48px)}.home .name-small{font-size:clamp(28px,9vw,36px)!important}.coaster{width:48px;height:48px;padding:9px}.mast:not(.home) .brand{padding-top:12px}.mast:not(.home){padding-bottom:10px}
 .lead{grid-template-columns:1fr;gap:20px;padding-block:20px 36px}.lead .pic{order:-1}.lead .sum,.post-head .sum{font-size:18px;margin:12px 0}.tickets::before{left:-8px;right:-8px}.pass{padding:28px 0 40px}.sec{font-size:27px}.block{margin-top:48px}.menu{gap:28px}.thumb{width:72px;height:72px}.dish{gap:14px}.line :is(h2,h3){font-size:18px}
 .plates,.cloud-page .plates{gap:20px}.s1{--d:60px}.s2{--d:72px}.s3,.cloud-page .s3{--d:92px}.s4,.cloud-page .s4{--d:118px}.s5,.cloud-page .s5{--d:150px}
 .big{margin-top:32px}.post-head,.post-head.no-cover{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}.near{grid-template-columns:1fr}.near .newer{grid-column:auto}.prose{font-size:calc(18px*var(--font-scale,1))}}
