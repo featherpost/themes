@@ -195,8 +195,12 @@ test; an outdated one does not.
 
 For a new theme, also add:
 
-- `website/demo/<theme>.toml` and `.webp`: the name, posts and cover of the blog in
-  the pictures. Without them the pictures show Featherpost's sample blog.
+- `website/demo/<theme>.toml`, `<theme>.webp` (cover) and `<theme>-post.webp`: the
+  blog in the pictures. Without them the pictures show Featherpost's sample blog.
+  Every photo is listed there with its author, source and licence. The licence must
+  allow commercial use and changes. No recognizable person, logo or brand: free photo
+  licences such as Unsplash's do not cover them. The same holds for a theme's
+  `screenshot.png`.
 - a `.name-<theme>` rule in `website/site.css`, and the font with its licence in
   `website/fonts/`, to write the theme's name in its own font.
 

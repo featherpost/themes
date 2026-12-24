@@ -5,7 +5,8 @@ desktop and phone size, from `fpost-theme dev`.
 Usage: scripts/shoot_site.py THEME ...
 
 Writes website/img/<theme>/<set>[-dark][-phone].webp. The sample blog gets the
-name, posts and cover of website/demo/<theme>.toml and .webp when they exist.
+name, posts and photos of website/demo/<theme>.toml, <theme>.webp (cover) and
+<theme>-post.webp (posts) when they exist.
 Look at the pictures before you commit them. Runs on a maintainer's computer, not
 in CI. Needs Chrome, Chromium, Edge or Brave (BROWSER names another one) and
 Python 3.11 or later, no packages. FPOST_THEME names another fpost-theme binary.
@@ -45,11 +46,14 @@ FILL = """(async demo => {
       .replaceAll('Ghi chép & thử nghiệm', demo.description)
       .replace(/Bài viết <số (\\d+)>/g, (_, n) => demo.posts[(n - 1) % demo.posts.length]);
   }
+  let cover = true; // the first picture that is no logo
   for (const img of document.images) {
     const logo = /logo/.test(img.currentSrc || img.src);
     img.removeAttribute('srcset');
-    img.src = logo ? demo.logo : demo.cover;
-    if (!logo) img.style.objectFit = 'cover';
+    img.src = logo ? demo.logo : cover ? demo.cover : demo.post;
+    if (logo) continue;
+    cover = false;
+    img.style.objectFit = 'cover';
   }
   await Promise.all([...document.images].map(i => i.decode()));
 })(DEMO)"""
@@ -127,6 +131,7 @@ def demo_script(theme):
         return None
     demo = tomllib.loads(file.read_text(encoding="utf-8"))
     demo["cover"] = data_url(file.with_suffix(".webp"), "image/webp")
+    demo["post"] = data_url(file.with_name(f"{theme}-post.webp"), "image/webp")
     demo["logo"] = data_url(ROOT / "themes" / theme / "assets/icon.svg", "image/svg+xml")
     return FILL.replace("(DEMO)", f"({json.dumps(demo)})")
 

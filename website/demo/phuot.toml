@@ -2,3 +2,15 @@
 title = "Đường Đèo"
 description = "Nhật ký những chuyến xe máy, đường vòng và chỗ nghỉ dọc đường."
 posts = ["Ba ngày vòng quanh Hà Giang", "Ngủ lại bản dưới chân đèo", "Xếp đồ cho chuyến đi một tuần", "Đường biển từ Tuy Hòa", "Sửa xe giữa đường"]
+
+[[photos]]
+file = "phuot.webp"
+author = "Alex Talmon"
+source = "https://unsplash.com/photos/6iat9p85VnQ"
+license = "Unsplash License"
+
+[[photos]]
+file = "phuot-post.webp"
+author = "Taylor Leopold"
+source = "https://unsplash.com/photos/6QQqqvq4R9A"
+license = "Unsplash License"

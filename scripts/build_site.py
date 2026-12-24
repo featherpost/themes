@@ -37,7 +37,7 @@ TEXT = {
         "switch": "Đổi lưới / danh sách", "name": "Tên", "for": "Hợp với blog", "sets": "Bộ màu", "n_sets": "{n} bộ màu",
         "version": "Phiên bản", "size": "Dung lượng", "licence": "Giấy phép", "back": "Tất cả theme",
         "background": "Nền", "light": "Sáng", "dark": "Tối", "screen": "Màn hình", "desktop": "Máy tính", "phone": "Điện thoại",
-        "download": "Tải {theme} {version}", "from_admin": "Cài từ trang quản trị", "facts": "Thông tin bản này",
+        "download": "Tải {theme} {version}", "from_admin": "Cài từ trang quản trị", "facts": "Thông tin bản này", "photos": "Ảnh demo",
         "picture": "Trang chủ của một blog dùng theme {theme}", "in_set": ", bộ màu {set}", "in_dark": ", nền tối", "on_phone": ", trên điện thoại",
         "install": "Cài vào blog", "install_note": "Trong trang quản trị, không cần tải file. Cần Featherpost 0.4.0-rc.9 trở lên.",
         "steps": [("Mở Blog › Theme › Kho theme", "Danh sách ở đó giống trang này."),
@@ -55,7 +55,7 @@ TEXT = {
         "switch": "Grid or list", "name": "Name", "for": "Made for", "sets": "Colour set", "n_sets": "{n} colour sets",
         "version": "Version", "size": "Size", "licence": "Licence", "back": "All themes",
         "background": "Background", "light": "Light", "dark": "Dark", "screen": "Screen", "desktop": "Desktop", "phone": "Phone",
-        "download": "Download {theme} {version}", "from_admin": "Install from the admin", "facts": "About this version",
+        "download": "Download {theme} {version}", "from_admin": "Install from the admin", "facts": "About this version", "photos": "Demo photos",
         "picture": "Front page of a blog with the theme {theme}", "in_set": ", colour set {set}", "in_dark": ", dark", "on_phone": ", on a phone",
         "install": "Install a theme", "install_note": "In the admin, without downloading a file. Needs Featherpost 0.4.0-rc.9 or later.",
         "steps": [("Open Blog › Theme › Theme store", "It lists the same themes as this page."),
@@ -99,6 +99,16 @@ def read_sets(name, zip_file):
     return sets
 
 
+def read_photos(root, name):
+    """Who took the photos of the demo blog: `A, B (Unsplash License)`, or nothing."""
+    file = root / "website/demo" / f"{name}.toml"
+    photos = tomllib.loads(file.read_text(encoding="utf-8")).get("photos", []) if file.is_file() else []
+    by_licence = {}
+    for photo in photos:
+        by_licence.setdefault(photo["license"], []).append(photo["author"])
+    return "; ".join(f"{', '.join(authors)} ({licence})" for licence, authors in by_licence.items())
+
+
 def read_themes(root, store):
     entries = {e["name"]: e for e in build_store.read_catalog(root)}
     themes = []
@@ -118,7 +128,8 @@ def read_themes(root, store):
                     if not (root / picture).is_file():
                         raise SiteError(f"{picture} is missing: run scripts/shoot_site.py {name}")
         themes.append({**newest, "name": name, "title": item["title"], "description": item["description"],
-                       "made_for": entries[name]["made_for"], "sets": sets, "looks": looks})
+                       "made_for": entries[name]["made_for"], "sets": sets, "looks": looks,
+                       "photos": read_photos(root, name)})
     if not themes:
         raise SiteError("the store offers no theme")
     return themes
@@ -240,7 +251,8 @@ def theme_page(theme, lang):
     screen = choices("screen", [("desktop", t["desktop"], "", ""), ("phone", t["phone"], "", "")])
     steps = "".join(f"<li>{a}</li>" for a, _ in t["steps"])
     facts = "".join(f"<div><dt>{k}</dt><dd>{escape(v)}</dd></div>" for k, v in (
-        (t["version"], version), (t["size"], size(theme["size"], lang)), (t["licence"], theme["license"]), ("SHA-256", theme["sha256"])))
+        (t["version"], version), (t["size"], size(theme["size"], lang)), (t["licence"], theme["license"]), ("SHA-256", theme["sha256"]),
+        (t["photos"], theme["photos"])) if v)
     zip_url = f"{build_store.RELEASES}/{name}-v{version}/{name}-{version}.zip"
     return head(lang, f"{name}/", up, f'{title}: {t["site"]}', theme["description"][lang], f'img/{name}/{theme["looks"][0]}.webp', "\n".join(rules)) + f'''<body>
 <main class="room">

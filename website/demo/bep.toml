@@ -2,3 +2,15 @@
 title = "Sau Quầy"
 description = "Chuyện mở quán, tính giá và đứng bếp, kể từ phía sau quầy."
 posts = ["Tính giá vốn một tô bún bò", "Nồi nước dùng đầu tiên trong ngày", "Chọn máy pha cho quán nhỏ", "Thực đơn mùa mưa", "Khi nào nên tăng giá"]
+
+[[photos]]
+file = "bep.webp"
+author = "Carli Jeen"
+source = "https://unsplash.com/photos/UWRqlJcDCXA"
+license = "Unsplash License"
+
+[[photos]]
+file = "bep-post.webp"
+author = "Webvilla"
+source = "https://unsplash.com/photos/hv1MrBzGGNY"
+license = "Unsplash License"

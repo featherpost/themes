@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import tempfile
+import tomllib
 import unittest
 import zipfile
 from html.parser import HTMLParser
@@ -125,6 +126,23 @@ class Site(unittest.TestCase):
         for path, text in self.build().items():
             self.assertNotIn("<b>", text, path)
         self.assertIn("&lt;b&gt;&quot;A&quot; &amp; B", (self.out / "demo/index.html").read_text(encoding="utf-8"))
+
+    def test_demo_photos_are_credited(self):
+        self.theme()
+        (self.root / "website/demo").mkdir()
+        (self.root / "website/demo/demo.toml").write_text(
+            '[[photos]]\nauthor = "Ann"\nlicense = "CC0"\n[[photos]]\nauthor = "Bo"\nlicense = "CC0"\n')
+        self.assertIn("Ann, Bo (CC0)", self.build()["demo/index.html"])
+
+    def test_every_demo_photo_has_its_source(self):
+        folder = ROOT / "website/demo"
+        listed = {}
+        for file in folder.glob("*.toml"):
+            for photo in tomllib.loads(file.read_text(encoding="utf-8")).get("photos", []):
+                listed[photo["file"]] = photo
+        self.assertEqual({p.name for p in folder.iterdir() if p.suffix not in (".toml", "") and p.name[0] != "."}, set(listed))
+        for photo in listed.values():
+            self.assertTrue(photo["author"] and photo["license"] and photo["source"].startswith("https://"), photo)
 
     def test_withdrawn_theme_is_left_out(self):
         self.theme()
