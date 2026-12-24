@@ -34,7 +34,7 @@ class Store(unittest.TestCase):
             (self.root / d).mkdir(parents=True)
         (self.root / "themes/demo/theme.toml").write_text("")
 
-    def catalog(self, *versions, head='title = { en = "Demo", vi = "Demo" }\ndescription = { en = "A", vi = "B" }\n'):
+    def catalog(self, *versions, head='title = { en = "Demo", vi = "Demo" }\nmade_for = { en = "All", vi = "All" }\ndescription = { en = "A", vi = "B" }\n'):
         text = head
         for version, sha, yanked in versions:
             text += f'[[versions]]\nversion = "{version}"\nsha256 = "{sha}"\nyanked = {str(yanked).lower()}\n'
@@ -96,9 +96,9 @@ class Store(unittest.TestCase):
         self.assertRefused("bad version", read)
         self.catalog(("1.0.0", "A" * 64, False))
         self.assertRefused("bad sha256", read)
-        self.catalog(("1.0.0", sha, False), head='title = { en = "Demo" }\ndescription = { en = "A", vi = "B" }\n')
+        self.catalog(("1.0.0", sha, False), head='title = { en = "Demo" }\nmade_for = { en = "All", vi = "All" }\ndescription = { en = "A", vi = "B" }\n')
         self.assertRefused("en and vi", read)
-        self.catalog(("1.0.0", sha, False), head='title = { en = "D", vi = "D" }\ndescription = { en = "a\\nb", vi = "B" }\n')
+        self.catalog(("1.0.0", sha, False), head='title = { en = "D", vi = "D" }\nmade_for = { en = "All", vi = "All" }\ndescription = { en = "a\\nb", vi = "B" }\n')
         self.assertRefused("one line", read)
         (self.root / "catalog/demo.toml").rename(self.root / "catalog/other.toml")
         self.catalog(("1.0.0", sha, False))

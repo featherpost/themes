@@ -1,4 +1,6 @@
-# Publishes the theme store: builds it from catalog/, signs index.json
+# Publishes the theme store and the website, one deployment because each one
+# replaces the whole site: https://featherpost.github.io/themes/ is the website
+# (scripts/build_site.py). Builds the store from catalog/, signs index.json
 # (index.signed: the 64-byte Ed25519 signature, then index.json) and
 # deploys to https://featherpost.github.io/themes/store/v1/. Blogs refuse an
 # index that is not signed with the key of scripts/store-key.pem.
@@ -11,7 +13,7 @@ name: Store
 on:
   push:
     branches: [main]
-    paths: ["catalog/**", "scripts/build_store.py", "scripts/store-key.pem", ".github/workflows/store.yml"]
+    paths: ["catalog/**", "website/**", "scripts/build_store.py", "scripts/build_site.py", "scripts/store-key.pem", ".github/workflows/store.yml"]
   workflow_dispatch:
 
 permissions:
@@ -37,6 +39,8 @@ jobs:
           scripts/install-kit.sh
       - name: Build the store
         run: scripts/build_store.py --out site/store/v1
+      - name: Build the website
+        run: scripts/build_site.py --store site/store/v1 --out site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: site
@@ -88,6 +92,6 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: https://featherpost.github.io/themes/store/v1/index.json
+      url: https://featherpost.github.io/themes/
     steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
