@@ -1,0 +1,91 @@
+# A tag <theme>-vX.Y.Z on main tests that theme, packs it and publishes the
+# zip as a GitHub release. The kit is built from source here, not taken from a
+# cache, and only the last job can write.
+name: Release
+
+on:
+  push:
+    tags: ["*-v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      theme: ${{ steps.tag.outputs.theme }}
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read the tag
+        id: tag
+        run: |
+          if [[ ! $GITHUB_REF_NAME =~ ^([a-z0-9-]+)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::the tag must be <theme>-vX.Y.Z"; exit 1
+          fi
+          theme=${BASH_REMATCH[1]} version=${BASH_REMATCH[2]}
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::the tagged commit is not on main"; exit 1
+          fi
+          declared=$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["version"])' "themes/$theme/theme.toml")
+          if [[ $declared != "$version" ]]; then
+            echo "::error::theme.toml says $declared, the tag says $version"; exit 1
+          fi
+          echo "theme=$theme" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Install fpost-theme
+        env:
+          RUSTUP_TOOLCHAIN: "1.100"
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          scripts/install-kit.sh
+      - name: Test and pack
+        env:
+          THEME: ${{ steps.tag.outputs.theme }}
+        run: |
+          scripts/test.sh "$THEME"
+          mkdir -p dist
+          fpost-theme pack "themes/$THEME" --out dist
+          cd dist && sha256sum -- *.zip | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist
+          path: dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          THEME: ${{ needs.pack.outputs.theme }}
+          VERSION: ${{ needs.pack.outputs.version }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          {
+            echo "Tải \`$THEME-$VERSION.zip\`, rồi vào Blog › Theme trong trang quản trị để tải lên và kích hoạt."
+            echo
+            echo "Download \`$THEME-$VERSION.zip\`, then upload and activate it under Blog › Theme in the admin."
+            echo
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+          } > notes.md
+          # Fails when the release exists: a released version never changes.
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$THEME $VERSION" \
+            --notes-file notes.md "dist/$THEME-$VERSION.zip" dist/SHA256SUMS

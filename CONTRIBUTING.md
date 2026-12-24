@@ -8,18 +8,13 @@ Until then, you can share a theme as a zip that others upload in their admin.
 
 ## Setup
 
-Install the theme kit from a checkout of
-[Featherpost](https://github.com/featherpost/featherpost) (Rust 1.100 or later):
+You need Rust 1.100 or later and Python 3.11 or later. Install the theme kit at
+the version CI uses, then preview and test:
 
 ```bash
-cargo install --locked --path crates/fp-theme-kit
-```
-
-Then, in this repository:
-
-```bash
-fpost-theme dev themes/bep              # preview at http://127.0.0.1:4000/
-fpost-theme check --strict themes/bep   # must pass, without warnings
+scripts/install-kit.sh           # installs fpost-theme
+fpost-theme dev themes/bep       # preview at http://127.0.0.1:4000/
+scripts/test.sh bep              # the tests of a pull request; no name = every theme
 ```
 
 What a theme may contain is defined by the
@@ -36,7 +31,9 @@ explains the workflow.
 ├── SECURITY.md             how to report a security problem
 ├── CLAUDE.md               instructions for Claude Code
 ├── LICENSE                 AGPL-3.0-only
-├── .github/                pull request template
+├── .github/                pull request template, test and release workflows
+├── scripts/                test.sh, install-kit.sh and the repository's checks
+├── tests/                  tests of those checks
 ├── dist/                   packed zips (local, ignored by git)
 └── themes/
     └── <theme>/            one folder per theme, for example bep/ or phuot/
@@ -77,7 +74,7 @@ goes into the zip, so keep notes and design sources elsewhere.
 
 ## Before you open a pull request
 
-1. `fpost-theme check --strict themes/<theme>` passes for every theme you changed.
+1. `scripts/test.sh` passes (see [Tests](#tests)).
 2. You looked at the home page, a post, `/posts/kitchen-sink`, `/tags`,
    `/search?q=ha+noi`, `/about` and the 404 page: at desktop and phone width,
    in light and dark mode, in English and Vietnamese.
@@ -93,13 +90,30 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
 for example `fix(bep): keep long titles inside the ticket`. Keep one purpose
 per pull request.
 
+## Tests
+
+`scripts/test.sh` runs the same tests as GitHub does on every pull request:
+
+- **Featherpost's own check**, `fpost-theme check --strict`: the files, options
+  and strings are valid, there is no script, and every sample page renders in
+  both languages. A theme that passes is one the admin accepts.
+- **The rules of this repository**, `scripts/check_repo.py`: the folder is named
+  as the theme; a released version is not changed without raising `version`; the
+  screenshot is 1280 × 800; each font has `OFL-<family>.txt` or
+  `LICENSE-<family>.txt` beside it, where the font's file name starts with
+  `<family>`; and nothing loads from another site.
+
+They cannot tell whether a theme looks right, so the pages still need a look.
+
+`scripts/featherpost-ref` names the Featherpost commit the kit is built from.
+Raise it in a pull request of its own.
+
 ## Review and merge
 
 Changes reach `main` only through a pull request; nobody pushes to it directly.
 A maintainer merges when:
 
-- `fpost-theme check --strict` passes for every changed theme. There is no CI
-  here yet, so the maintainer runs it on the pull request's branch;
+- the `themes` check is green on the pull request;
 - the pages were looked at, not only checked;
 - the version is raised where needed, and the licences are in order;
 - review comments are resolved and the branch has no conflict with `main`.
@@ -113,6 +127,21 @@ the squashed message. Delete the branch afterwards.
 Merging does not release a theme or change any blog: a blog gets the new version
 only when its owner uploads the new zip. To undo a merged change, open a pull
 request that reverts it; if the version was already released, raise it again.
+
+## Releases
+
+After the merge, a maintainer tags the commit on `main` with the theme's name
+and version:
+
+```bash
+git switch main && git pull
+git tag bep-v1.0.1 && git push origin bep-v1.0.1
+```
+
+GitHub tests the theme again, packs it and publishes the zip with its SHA-256
+on the [releases page](https://github.com/featherpost/themes/releases). It
+refuses a tag that is not on `main` or does not match `theme.toml`. Never move
+or reuse a tag: to fix a release, raise the version.
 
 ## Sign-off and licence
 

@@ -14,19 +14,24 @@ files such as the README.
 
 ## Commands
 
-`fpost-theme` comes from a Featherpost checkout:
-`cargo install --locked --path crates/fp-theme-kit`.
+`scripts/install-kit.sh` installs `fpost-theme` from the Featherpost commit in
+`scripts/featherpost-ref`, the one CI uses.
 
 ```bash
-fpost-theme dev themes/phuot --lang vi    # http://127.0.0.1:4000/, options at /_kit
-fpost-theme check --strict themes/phuot   # the admin upload's checks; must pass
+fpost-theme dev themes/phuot --lang vi   # http://127.0.0.1:4000/, options at /_kit
+scripts/test.sh phuot                    # all CI tests; no name = every theme
+fpost-theme check --strict themes/phuot  # the admin upload's checks only
 mkdir -p dist && fpost-theme pack themes/phuot --out dist   # dist/<name>-<version>.zip
 ```
 
-There is no other build step or test suite. After a visual change, look at the
-pages in `fpost-theme dev`: `check` proves that a theme renders, not that it
-looks right. Include `/posts/kitchen-sink`, a phone width, light and dark mode
-(both themes use CSS `light-dark()`), both languages and every `palette` value.
+`scripts/test.sh` adds the repository's rules (`scripts/check_repo.py`, tested
+in `tests/`). A tag `<name>-vX.Y.Z` on `main` publishes a release; tag only when
+asked.
+
+After a visual change, look at the pages in `fpost-theme dev`: the tests prove
+that a theme renders, not that it looks right. Include `/posts/kitchen-sink`, a
+phone width, light and dark mode (both themes use CSS `light-dark()`), both
+languages and every `palette` value.
 
 ## Layout
 

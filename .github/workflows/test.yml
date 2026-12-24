@@ -1,0 +1,40 @@
+# Every pull request: Featherpost's own theme check and this repository's
+# rules, on every theme. Runs submitted code, so it gets no secret and a
+# read-only token. No path filter: a skipped check could never be required.
+name: Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  themes:
+    name: themes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # the tags say which versions are released
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: kit
+        with:
+          path: ~/.cargo/bin/fpost-theme
+          key: fpost-theme-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/featherpost-ref', 'scripts/install-kit.sh') }}
+      - name: Install fpost-theme
+        if: steps.kit.outputs.cache-hit != 'true'
+        env:
+          RUSTUP_TOOLCHAIN: "1.100"
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          scripts/install-kit.sh
+      - name: Test
+        run: scripts/test.sh

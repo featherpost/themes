@@ -13,21 +13,16 @@ Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư 
 
 ## Cài
 
-Đóng gói theme (xem bên dưới), rồi vào Blog › Theme trong trang quản trị, tải file zip lên và kích hoạt.
+Tải file zip ở trang [Releases](https://github.com/featherpost/themes/releases), hoặc tự đóng gói nếu theme chưa có ở đó (xem bên dưới). Sau đó vào Blog › Theme trong trang quản trị, tải zip lên và kích hoạt.
 
 ## Sửa và đóng gói
 
-Cần `fpost-theme`, cài từ một bản checkout của Featherpost:
+Cần Rust 1.100 và Python 3.11 trở lên.
 
 ```bash
-cargo install --locked --path crates/fp-theme-kit
-```
-
-Rồi trong repo này:
-
-```bash
+scripts/install-kit.sh                          # cài fpost-theme
 fpost-theme dev themes/phuot --lang vi          # xem thử tại http://127.0.0.1:4000/
-fpost-theme check --strict themes/phuot
+scripts/test.sh phuot                           # chạy bộ test
 mkdir -p dist
 fpost-theme pack themes/phuot --out dist        # dist/phuot-<version>.zip
 ```
