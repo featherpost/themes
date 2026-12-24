@@ -1,0 +1,89 @@
+# Publishes the theme store: builds it from catalog/, signs index.json and
+# deploys to https://featherpost.github.io/themes/store/v1/. Blogs refuse an
+# index that is not signed with the key of scripts/store-key.pem.
+#
+# The private key is the secret STORE_SIGNING_KEY of the environment
+# theme-store, which only main can use. The job that holds it runs openssl on
+# one file and nothing from this repository.
+name: Store
+
+on:
+  push:
+    branches: [main]
+    paths: ["catalog/**", "scripts/build_store.py", "scripts/store-key.pem", ".github/workflows/store.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install fpost-theme
+        env:
+          RUSTUP_TOOLCHAIN: "1.100"
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          scripts/install-kit.sh
+      - name: Build the store
+        run: scripts/build_store.py --out site/store/v1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site
+          path: site/
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: theme-store
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/store-key.pem
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: site
+      - name: Sign the index
+        env:
+          STORE_SIGNING_KEY: ${{ secrets.STORE_SIGNING_KEY }}
+        run: |
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$STORE_SIGNING_KEY" > "$key"
+          index=site/store/v1/index.json
+          openssl pkeyutl -sign -rawin -inkey "$key" -in "$index" -out "$index.sig"
+          # Never publish what blogs would refuse.
+          openssl pkeyutl -verify -rawin -pubin -inkey scripts/store-key.pem -in "$index" -sigfile "$index.sig"
+          chmod 644 "$index.sig"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: site/
+
+  deploy:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://featherpost.github.io/themes/store/v1/index.json
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

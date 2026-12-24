@@ -1,0 +1,7 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Phượt", vi = "Phượt" }
+description = { en = "For travel and road trip blogs: the blog's name brushed over the cover, a trail linking the posts, tags as stickers.", vi = "Cho blog du lịch, đi phượt: tên blog viết cọ trên ảnh bìa, đường mòn nối các bài, tag là sticker." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "e97ec14f1789fe9b7e47300ce76edec3f2e4b7787f9476f015d1842dd61392ab"

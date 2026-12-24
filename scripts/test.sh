@@ -14,6 +14,7 @@ fi
 failed=0
 python3 -m unittest discover -s tests || failed=1
 python3 scripts/check_repo.py "$@" || failed=1
+python3 scripts/build_store.py --check || failed=1
 python3 scripts/check_security.py "$@" || failed=1
 for theme in "$@"; do
   if "$kit" check --strict "themes/$theme"; then
