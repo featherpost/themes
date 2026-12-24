@@ -1,0 +1,8 @@
+<header class="hero{% if not site.cover %} bare{% endif %}">
+{% if site.cover %}<img class="hero-img at-{{ site.cover.position }}" src="{{ site.cover.url }}" alt="" width="{{ site.cover.width }}" height="{{ site.cover.height }}" fetchpriority="high" decoding="async">
+{% endif %}<div class="wrap">
+<a class="brand" href="{{ nav.home }}">{% if site.logo %}<span class="patch"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}<span><span class="name{% if site.title|length > 24 %} name-small{% elif site.title|length > 12 %} name-medium{% endif %}">{{ site.title }}</span>{% if site.description %}<span class="desc">{{ site.description }}</span>{% endif %}</span></a>
+<nav class="nav" aria-label="{{ t('nav.menu') }}">
+{% include "_nav_links.html" %}
+</nav>
+</div></header>

@@ -1,0 +1,7 @@
+{# Five sizes, by the tag's share of the most used tag's posts; the largest
+   only once a tag has five posts. All tags
+   equal: all in the middle size. #}
+{% set most = tags|map(attribute='count')|max %}{% set least = tags|map(attribute='count')|min %}
+<ul class="stickers">
+{% for tag in tags %}{% set share = tag.count / most %}<li class="{% if most == least %}s3{% elif share >= 0.8 and most >= 5 %}s5{% elif share >= 0.45 %}s4{% elif share >= 0.3 %}s3{% elif share >= 0.15 %}s2{% else %}s1{% endif %}"><a href="{{ tag.url }}"><b>{{ tag.name }}</b> <span>{% if tag.count == 1 %}{{ t('tag.posts_one') }}{% else %}{{ t('tag.posts', n=tag.count) }}{% endif %}</span></a></li>
+{% endfor %}</ul>

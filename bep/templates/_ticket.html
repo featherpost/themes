@@ -1,0 +1,7 @@
+<article class="ticket">{% if item.cover %}<div class="pic">{% set sizes = "(max-width: 860px) 100vw, 330px" %}{% include "_cover.html" %}</div>
+{% endif %}<h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+{% include "_summary.html" %}
+<dl><div><dt>{{ t('post.date') }}</dt><dd><time datetime="{{ item.published_at|iso }}">{{ item.published_at|date }}</time></dd></div>
+<div><dt>{{ t('post.read') }}</dt><dd>{{ t('post.minutes_short', n=item.reading_minutes) }}</dd></div></dl>
+{% include "_tags.html" %}
+{% if item.kind == 'html' %}<p class="meta"><span class="kind">{{ t('post.html_kind') }}</span></p>{% endif %}</article>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if section == "home" %}{{ site.title }}{% else %}{{ t('nav.posts') }} | {{ site.title }}{% endif %}{% endblock %}
+{#- The blog's cover is on the front page only, and is its share image. #}
+{% block meta %}{{ super() }}{% if site.cover and section == "home" %}
+<meta property="og:image" content="{{ site.cover.share_url }}">{% endif %}{% endblock %}
+{% block header %}{% if section == "home" %}{% include "_hero.html" %}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% if section == "home" %}<h1 class="vh">{{ site.title }}</h1>
+{% endif %}{% if lead %}{% set item = lead %}<section class="lead"><div class="wrap{% if not lead.cover %} no-cover{% endif %}">
+{% if lead.cover %}<div class="pic">{% set sizes = "(max-width: 760px) 100vw, 650px" %}{% set eager = not site.cover %}{% include "_cover.html" %}</div>
+{% endif %}<div><h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</div>
+</div></section>
+{% endif %}<div class="wrap">
+{% if section != "home" %}<h1 class="big">{{ t('nav.posts') }}</h1>
+{% endif %}{% set eager = false %}{% if posts %}{% include "_years.html" %}
+{% elif not lead %}<p class="empty">{{ t('home.empty') }}</p>
+{% endif %}{% include "_paging.html" %}
+{% if section == "home" and tags %}<section class="block"><h2 class="sec">{{ t('home.tags') }}</h2>
+{% include "_cloud.html" %}
+</section>{% endif %}
+</div>{% endblock %}

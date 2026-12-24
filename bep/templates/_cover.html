@@ -1,0 +1,1 @@
+<img src="{{ item.cover.url }}" alt="" width="{{ item.cover.width }}" height="{{ item.cover.height }}"{% if item.cover.srcset %} srcset="{{ item.cover.srcset }}" sizes="{{ sizes }}"{% endif %}{% if eager is defined and eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">

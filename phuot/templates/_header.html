@@ -1,0 +1,6 @@
+<header class="top"><div class="wrap">
+<a class="brand" href="{{ nav.home }}">{% if site.logo %}<span class="patch"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}<span class="name">{{ site.title }}</span></a>
+<nav class="nav" aria-label="{{ t('nav.menu') }}">
+{% include "_nav_links.html" %}
+</nav>
+</div></header>

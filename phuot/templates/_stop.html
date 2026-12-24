@@ -1,0 +1,5 @@
+<article class="stop"><div class="pic">{% if item.cover %}{% set sizes = "(max-width: 760px) 100vw, 670px" %}{% include "_cover.html" %}{% else %}<div class="blank" aria-hidden="true">{% if item.tags %}{{ item.tags[0].name }}{% else %}{{ site.title }}{% endif %}</div>{% endif %}</div>
+<div class="stop-text"><h{{ level }}><a href="{{ item.url }}">{% include "_title.html" %}</a></h{{ level }}>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</div></article>

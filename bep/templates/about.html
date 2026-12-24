@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ site.title }}{% endblock %}
+{% block meta -%}
+{% if post.summary %}<meta name="description" content="{{ post.summary }}">
+<meta property="og:description" content="{{ post.summary }}">
+{% elif site.description %}<meta name="description" content="{{ site.description }}">
+<meta property="og:description" content="{{ site.description }}">
+{% endif %}<meta property="og:title" content="{{ post.title }}">
+<meta property="og:type" content="website">
+{%- endblock %}
+{% block canonical %}{% if not preview %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% set button = about.button %}
+<article class="wrap{% if not post.html %} narrow{% endif %}">
+{% if preview %}<p class="preview-banner" role="note">{{ t('preview.banner') }}</p>
+{% endif %}{# An HTML page brings its own heading: the theme only names the section. #}
+<h1 class="big">{% if post.html %}{{ t('nav.about') }}{% else %}{{ post.title }}{% endif %}</h1>
+{# In a preview the buttons have no address and do nothing. #}
+<p class="actions"><a class="button"{% if not button.url %} aria-disabled="true"{% else %} href="{{ button.url }}"{% if button.kind == "print" %} target="_blank" rel="noopener"{% endif %}{% endif %}>{% if button.kind == "pdf" %}{{ button.label or t('about.download') }}{% else %}{{ t('about.print') }}{% endif %}</a>
+{% if about.print %}<a class="button ghost"{% if not about.print.url %} aria-disabled="true"{% else %} href="{{ about.print.url }}" target="_blank" rel="noopener"{% endif %}>{{ t('about.print_page') }}</a>
+{% endif %}{% if button.kind == "pdf" %}<span class="meta"><span>{% if button.size_bytes >= 1000000 %}{{ (button.size_bytes / 1000000)|round|int }} MB{% else %}{{ [(button.size_bytes / 1000)|round|int, 1]|max }} kB{% endif %}</span><span>{{ t('about.updated', date=button.updated_at|date) }}</span></span>
+{% endif %}</p>
+{# body_html is sanitised by the server (an HTML page: its frame markup). #}
+{% if post.html %}{{ post.body_html|safe }}
+{% else %}<div class="prose">
+{{ post.body_html|safe }}
+</div>
+{% endif %}</article>{% endblock %}

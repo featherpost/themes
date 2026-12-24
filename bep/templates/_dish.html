@@ -1,0 +1,4 @@
+<article class="dish">{% if item.cover %}<div class="thumb">{% set sizes = "88px" %}{% include "_cover.html" %}</div>
+{% endif %}<div class="dish-text"><div class="line"><h{{ level }}><a href="{{ item.url }}">{% include "_title.html" %}</a></h{{ level }}><span class="dots" aria-hidden="true"></span><span class="min">{{ t('post.minutes_short', n=item.reading_minutes) }}</span></div>
+{% include "_summary.html" %}
+<p class="meta"><time datetime="{{ item.published_at|iso }}">{{ item.published_at|date }}</time>{% if item.kind == 'html' %}<span class="kind">{{ t('post.html_kind') }}</span>{% endif %}</p></div></article>

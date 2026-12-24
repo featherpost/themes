@@ -1,0 +1,48 @@
+name = "phuot"
+version = "1.0.0"
+featherpost = "1"
+license = "AGPL-3.0-only"
+
+[[options]]
+key = "palette"
+type = "select"
+default = "rung"
+label = { en = "Colour set", vi = "Bộ màu" }
+choices = [
+  { value = "rung", label = { en = "Forest and raincoat", vi = "Rừng và áo mưa" } },
+  { value = "bien", label = { en = "Night sea", vi = "Biển đêm" } },
+  { value = "dat", label = { en = "Red earth", vi = "Đất đỏ" } },
+  { value = "tam-giac-mach", label = { en = "Buckwheat flowers", vi = "Tam giác mạch" } },
+  { value = "da", label = { en = "Rock and moss", vi = "Đá và rêu" } },
+  { value = "custom", label = { en = "My own colours", vi = "Tự chọn" } },
+]
+
+[[options]]
+key = "main"
+type = "color"
+default = "#12332e"
+label = { en = "Main colour (with My own colours)", vi = "Màu chính (khi Bộ màu là Tự chọn)" }
+
+[[options]]
+key = "accent"
+type = "color"
+default = "#f26b21"
+label = { en = "Accent colour (with My own colours)", vi = "Màu nhấn (khi Bộ màu là Tự chọn)" }
+
+[[options]]
+key = "show_trail"
+type = "boolean"
+default = true
+label = { en = "Draw the trail between posts", vi = "Vẽ đường mòn giữa các bài" }
+
+[[options]]
+key = "tilt_photos"
+type = "boolean"
+default = true
+label = { en = "Tilt the photos", vi = "Để ảnh hơi nghiêng" }
+
+[[options]]
+key = "show_toc"
+type = "boolean"
+default = true
+label = { en = "Show the table of contents", vi = "Hiện mục lục" }

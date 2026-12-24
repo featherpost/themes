@@ -1,0 +1,4 @@
+<header class="mast"><a class="brand" href="{{ nav.home }}">{% if site.logo %}<span class="coaster"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}<span class="name">{{ site.title }}</span></a></header>
+<nav class="nav" aria-label="{{ t('nav.menu') }}"><div class="wrap">
+{% include "_nav_links.html" %}
+</div></nav>

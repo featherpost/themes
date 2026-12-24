@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ site.title }}{% endblock %}
+{% block meta -%}
+{% if post.summary %}<meta name="description" content="{{ post.summary }}">
+<meta property="og:description" content="{{ post.summary }}">
+{% elif site.description %}<meta name="description" content="{{ site.description }}">
+<meta property="og:description" content="{{ site.description }}">
+{% endif %}<meta property="og:title" content="{{ post.title }}">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ post.published_at|iso }}">
+{%- if post.cover %}
+<meta property="og:image" content="{{ post.cover.share_url }}">
+{%- endif %}
+{%- endblock %}
+{% block canonical %}{% if not preview %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% set item = post %}{% set toc = options.show_toc and post.outline|length >= 2 %}
+{# The pane stays beside the text: the post's cover (or the blog's) and the
+   table of contents. Without either, and for an HTML post, no pane. #}
+{% set pane = not post.html and (post.cover or site.cover or toc) %}
+<div class="{% if pane %}split{% else %}solo{% endif %}{% if post.html %} framed{% endif %}">
+{% if pane %}<div class="pane">
+{% if post.cover %}<img src="{{ post.cover.url }}" alt="{{ post.cover.alt }}" width="{{ post.cover.width }}" height="{{ post.cover.height }}"{% if post.cover.srcset %} srcset="{{ post.cover.srcset }}" sizes="(max-width: 900px) 100vw, 40vw"{% endif %} loading="eager" fetchpriority="high" decoding="async">
+{% elif site.cover %}<img class="site at-{{ site.cover.position }}" src="{{ site.cover.url }}" alt="" width="{{ site.cover.width }}" height="{{ site.cover.height }}" decoding="async">
+{% endif %}{% if toc %}<nav class="route" aria-label="{{ t('post.toc') }}"><h2>{{ t('post.toc') }}</h2>
+{% include "_toc.html" %}</nav>
+{% endif %}</div>
+{% endif %}<article class="post">
+{% if preview %}<p class="preview-banner" role="note">{{ t('preview.banner') }}</p>
+{% endif %}<header class="post-head">
+{% include "_tags.html" %}
+<h1>{{ post.title }}</h1>
+{% include "_meta.html" %}
+</header>
+{% if post.html and post.cover %}<p class="cover"><img src="{{ post.cover.url }}" alt="{{ post.cover.alt }}" width="{{ post.cover.width }}" height="{{ post.cover.height }}"{% if post.cover.srcset %} srcset="{{ post.cover.srcset }}" sizes="(max-width: 1160px) 100vw, 1160px"{% endif %} loading="eager" fetchpriority="high" decoding="async"></p>
+{% endif %}{% if toc %}<details class="toc-m route">
+<summary>{{ t('post.toc') }}</summary>
+{% include "_toc.html" %}
+</details>
+{% endif %}<div class="prose">
+{# body_html is sanitised by the server (an HTML post: its frame markup). #}
+{{ post.body_html|safe }}
+</div>
+{% if post.html %}<p class="open-full"><a href="{{ post.html.url }}">{{ t('post.fullscreen') }}</a></p>
+{% endif %}{% include "_neighbours.html" %}
+</article>
+</div>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if section == "home" %}{{ site.title }}{% else %}{{ t('nav.posts') }} | {{ site.title }}{% endif %}{% endblock %}
+{#- The blog's cover is on the front page only, and is its share image. #}
+{% block meta %}{{ super() }}{% if site.cover and section == "home" %}
+<meta property="og:image" content="{{ site.cover.share_url }}">{% endif %}{% endblock %}
+{% block header %}{% if section == "home" %}{% include "_hero.html" %}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% if section == "home" %}<h1 class="vh">{{ site.title }}</h1>
+{% if lead %}{% set item = lead %}<article class="lead wrap{% if not lead.cover %} no-cover{% endif %}"><div><h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</div>
+{% if lead.cover %}<div class="pic">{% set sizes = "(max-width: 760px) 100vw, 600px" %}{% set eager = not site.cover %}{% include "_cover.html" %}</div>
+{% endif %}</article>
+{% else %}<p class="wrap empty">{{ t('home.empty') }}</p>
+{% endif %}{% set eager = false %}{# The three newest hang on the rail as order tickets; the rest is the menu. #}
+{% if posts %}<section class="pass"><div class="wrap"><h2 class="sec">{{ t('home.pass') }}</h2><div class="tickets">
+{% for item in posts[:3] %}{% include "_ticket.html" %}
+{% endfor %}</div></div></section>
+{% endif %}<div class="wrap">
+{% if posts|length > 3 %}<section class="block"><h2 class="sec">{{ t('home.menu') }}</h2><div class="menu">
+{% set level = 3 %}{% for item in posts[3:] %}{% include "_dish.html" %}
+{% endfor %}</div></section>
+{% endif %}{% include "_paging.html" %}
+{% if tags %}<section class="block"><h2 class="sec">{{ t('home.tags') }}</h2>
+{% include "_cloud.html" %}
+</section>{% endif %}
+</div>
+{% else %}<div class="wrap"><h1 class="big">{{ t('nav.posts') }}</h1>
+{% if posts %}{% include "_list.html" %}
+{% else %}<p class="empty">{{ t('home.empty') }}</p>
+{% endif %}{% include "_paging.html" %}
+</div>{% endif %}{% endblock %}

@@ -1,0 +1,7 @@
+{# Posts come newest first: a new year starts a new stretch of the trail.
+   The year is the end of the shown date, so it is the site's own year. #}
+{% set seen = namespace(year='') %}{% set level = 3 %}
+{% for item in posts %}{% set year = (item.published_at|date)[-4:] %}{% if year != seen.year %}{% if not loop.first %}</div></section>
+{% endif %}<section class="leg"><h2 class="year">{{ year }}</h2><div class="trail">
+{% set seen.year = year %}{% endif %}{% include "_stop.html" %}
+{% if loop.last %}</div></section>{% endif %}{% endfor %}
