@@ -10,7 +10,9 @@ sha256 = "6ce99ac86ea1aa6111b6a9c987a96f584b5f956666e2acddad8574da73d2dd7a"
 [[versions]]
 version = "1.0.1"
 sha256 = "46bfaeff2e64a320f5e70c937a71a22e3a9ef93df5ab037d689a0ab2585e064d"
+yanked = true
 
 [[versions]]
 version = "1.0.0"
 sha256 = "45221606bd58dfbc3aa4b7aaedb727d76388a898b4a6a266a1e67953fd9fded0"
+yanked = true
