@@ -1,0 +1,42 @@
+# Theme cho Featherpost
+
+[English](README.md)
+
+Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư mục trong `themes/` là một theme.
+
+| Theme | Dành cho | Nét riêng |
+|---|---|---|
+| [`phuot`](themes/phuot/) | Blog du lịch, đi phượt | Tên blog viết cọ trên ảnh bìa, đường mòn nối các bài, tag là sticker |
+| [`bep`](themes/bep/) | Blog ngành F&B | Bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa |
+
+![Phượt](themes/phuot/assets/screenshot.png)
+
+![Bếp](themes/bep/assets/screenshot.png)
+
+## Cài
+
+Tải file zip ở trang [Releases](https://github.com/featherpost/themes/releases), hoặc tự đóng gói nếu theme chưa có ở đó (xem bên dưới). Sau đó vào Blog › Theme trong trang quản trị, tải zip lên và kích hoạt.
+
+## Sửa và đóng gói
+
+Cần Rust 1.100 và Python 3.11 trở lên.
+
+```bash
+scripts/install-kit.sh                          # cài fpost-theme
+fpost-theme dev themes/phuot --lang vi          # xem thử tại http://127.0.0.1:4000/
+scripts/test.sh phuot                           # chạy bộ test
+mkdir -p dist
+fpost-theme pack themes/phuot --out dist        # dist/phuot-<version>.zip
+```
+
+Khi sửa một theme, tăng `version` trong `theme.toml` của nó trước khi đóng gói.
+
+## Tài liệu
+
+- [Hướng dẫn đóng góp](CONTRIBUTING.md): cấu trúc thư mục, quy trình đóng góp, bộ test và merge
+- [Chính sách bảo mật](SECURITY.md)
+- [Theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md) và [hướng dẫn viết theme](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
+
+## Giấy phép
+
+AGPL-3.0-only (xem [`LICENSE`](LICENSE)). Font đi kèm: SIL Open Font License 1.1, giấy phép nằm trong `assets/fonts/` của từng theme.

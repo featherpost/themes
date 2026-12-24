@@ -6,7 +6,7 @@
 
 ## Checklist
 
-- [ ] `fpost-theme check --strict` passes for every changed theme
+- [ ] `scripts/test.sh` passes
 - [ ] Checked in `fpost-theme dev`: desktop and phone, light and dark, `en` and `vi`, every colour set
 - [ ] `version` raised if the current one was already released
 - [ ] `assets/screenshot.png` still matches the theme
