@@ -97,11 +97,15 @@ Whoever holds the private key decides what the store offers to every blog.
 
 - The key in use is the secret `STORE_SIGNING_KEY` of the GitHub environment
   `theme-store`, limited to `main`. Its public half is `scripts/store-key.pem`.
-- A spare key pair exists. Its private half stays offline, never on GitHub.
-  Featherpost knows both public halves.
-- If the key in use leaks: replace the secret and `scripts/store-key.pem` with the
-  spare, publish the store again, and release a Featherpost without the leaked
-  key and with a new spare.
+- The maintainer keeps one copy of the private key offline (a password manager
+  or a USB drive), because GitHub never shows a secret again.
+- If the key is lost on GitHub, set the secret again from the offline copy.
+- If the key leaks, or every copy is lost: make a new pair, replace the secret
+  and `scripts/store-key.pem`, publish the store again, and release a
+  Featherpost with the new public key only. The store stays closed on a blog
+  until it updates; the blog and its installed themes keep working. After a
+  leak, publish a security advisory: blogs that have not updated still trust
+  the old key.
 
 ## Checklist: store
 
