@@ -20,7 +20,8 @@ scripts/test.sh bep              # the tests of a pull request; no name = every 
 What a theme may contain is defined by the
 [theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md).
 The [authoring guide](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
-explains the workflow.
+explains the workflow. [THEME-GUIDE.md](THEME-GUIDE.md) says what makes a theme here
+and holds the conventions; read it before you start one.
 
 ## Folder structure
 
@@ -29,6 +30,7 @@ explains the workflow.
 ├── README.md               for blog owners: the themes and how to install them
 ├── README.vi.md            the same in Vietnamese
 ├── CONTRIBUTING.md         this file
+├── THEME-GUIDE.md          what makes a theme here, and the conventions
 ├── SECURITY.md             how to report a security problem
 ├── SECURITY-GUIDE.md       security rules and checklists
 ├── CLAUDE.md               instructions for Claude Code
@@ -63,7 +65,8 @@ goes into the zip, so keep notes and design sources elsewhere.
 
 ## Contribution process
 
-1. **Talk first** for a new theme or a large redesign: open an issue. A small
+1. **Talk first** for a new theme or a large redesign: open an issue that says
+   what [the theme guide](THEME-GUIDE.md#10-the-life-of-a-theme) asks for. A small
    fix can go straight to a pull request.
 2. **Branch** from an up-to-date `main` (from your fork if you have no write
    access): `feat/<topic>`, `fix/<topic>`, `docs/<topic>` or `chore/<topic>`,
@@ -105,6 +108,9 @@ per pull request.
   screenshot is 1280 × 800; and each font has `OFL-<family>.txt` or
   `LICENSE-<family>.txt` beside it, where the font's file name starts with
   `<family>`.
+- **The conventions**, `scripts/check_conventions.py`: shared option names, string
+  keys, dark mode, focus, the owner's fonts, weight and README, as marked **[T]** in
+  [THEME-GUIDE.md](THEME-GUIDE.md).
 - **Security**, `scripts/check_security.py` on the sources and
   `scripts/check_rendered.py` on every sample page as rendered, with every
   choice of every option. The rules are in [SECURITY-GUIDE.md](SECURITY-GUIDE.md).
@@ -122,7 +128,8 @@ A maintainer merges when:
 - the `themes` check is green on the pull request;
 - the reviewer's checklist in [SECURITY-GUIDE.md](SECURITY-GUIDE.md#checklist-reviewer)
   is done;
-- the pages were looked at, not only checked;
+- the pages were looked at, not only checked, and follow
+  [THEME-GUIDE.md](THEME-GUIDE.md) (a new theme: its whole checklist);
 - the version is raised where needed, and the licences are in order;
 - review comments are resolved and the branch has no conflict with `main`.
 

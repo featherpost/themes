@@ -34,6 +34,7 @@ Khi sửa một theme, tăng `version` trong `theme.toml` của nó trước khi
 ## Tài liệu
 
 - [Hướng dẫn đóng góp](CONTRIBUTING.md): cấu trúc thư mục, quy trình đóng góp, bộ test và merge
+- [Quy ước làm theme](THEME-GUIDE.md): thế nào là một theme của kho này, quy ước về tuỳ chọn, chữ, giao diện và khả năng truy cập
 - [Chính sách bảo mật](SECURITY.md) và [hướng dẫn bảo mật kèm checklist](SECURITY-GUIDE.md)
 - [Theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md) và [hướng dẫn viết theme](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
 

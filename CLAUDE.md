@@ -25,7 +25,8 @@ fpost-theme check --strict themes/phuot  # the admin upload's checks only
 mkdir -p dist && fpost-theme pack themes/phuot --out dist   # dist/<name>-<version>.zip
 ```
 
-`scripts/test.sh` adds the repository's rules (`scripts/check_repo.py`) and the
+`scripts/test.sh` adds the repository's rules (`scripts/check_repo.py`), the
+conventions of [THEME-GUIDE.md](THEME-GUIDE.md) (`check_conventions.py`) and the
 security checks (`check_security.py` on sources, `check_rendered.py` on rendered
 pages), tested in `tests/`. A new security rule needs a test with the attack it
 refuses and a line in [SECURITY-GUIDE.md](SECURITY-GUIDE.md); never loosen a rule
@@ -69,6 +70,7 @@ before editing templates. The points that are easiest to break:
 
 ## Conventions
 
+- Read [THEME-GUIDE.md](THEME-GUIDE.md) before you make or restyle a theme.
 - Conventional Commits, scoped by theme: `fix(bep): …`. Sign off with
   `git commit -s` (DCO).
 - The root files are in English. `README.vi.md` mirrors `README.md` in

@@ -34,6 +34,7 @@ When you change a theme, raise `version` in its `theme.toml` before packing.
 ## Documentation
 
 - [Contributing](CONTRIBUTING.md): folder structure, contribution process, tests and merging
+- [Theme guide](THEME-GUIDE.md): what makes a theme here, and the conventions for options, text, style and accessibility
 - [Security policy](SECURITY.md) and [security guide with checklists](SECURITY-GUIDE.md)
 - [Theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md) and [authoring guide](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
 
