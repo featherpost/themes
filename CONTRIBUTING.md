@@ -30,6 +30,7 @@ explains the workflow.
 ├── README.vi.md            the same in Vietnamese
 ├── CONTRIBUTING.md         this file
 ├── SECURITY.md             how to report a security problem
+├── SECURITY-GUIDE.md       security rules and checklists
 ├── CLAUDE.md               instructions for Claude Code
 ├── LICENSE                 AGPL-3.0-only
 ├── .github/                pull request template, test and release workflows
@@ -100,9 +101,12 @@ per pull request.
   both languages. A theme that passes is one the admin accepts.
 - **The rules of this repository**, `scripts/check_repo.py`: the folder is named
   as the theme; a released version is not changed without raising `version`; the
-  screenshot is 1280 × 800; each font has `OFL-<family>.txt` or
+  screenshot is 1280 × 800; and each font has `OFL-<family>.txt` or
   `LICENSE-<family>.txt` beside it, where the font's file name starts with
-  `<family>`; and nothing loads from another site.
+  `<family>`.
+- **Security**, `scripts/check_security.py` on the sources and
+  `scripts/check_rendered.py` on every sample page as rendered, with every
+  choice of every option. The rules are in [SECURITY-GUIDE.md](SECURITY-GUIDE.md).
 
 They cannot tell whether a theme looks right, so the pages still need a look.
 
@@ -115,6 +119,8 @@ Changes reach `main` only through a pull request; nobody pushes to it directly.
 A maintainer merges when:
 
 - the `themes` check is green on the pull request;
+- the reviewer's checklist in [SECURITY-GUIDE.md](SECURITY-GUIDE.md#checklist-reviewer)
+  is done;
 - the pages were looked at, not only checked;
 - the version is raised where needed, and the licences are in order;
 - review comments are resolved and the branch has no conflict with `main`.

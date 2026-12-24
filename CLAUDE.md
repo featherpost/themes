@@ -24,8 +24,11 @@ fpost-theme check --strict themes/phuot  # the admin upload's checks only
 mkdir -p dist && fpost-theme pack themes/phuot --out dist   # dist/<name>-<version>.zip
 ```
 
-`scripts/test.sh` adds the repository's rules (`scripts/check_repo.py`, tested
-in `tests/`). A tag `<name>-vX.Y.Z` on `main` publishes a release; tag only when
+`scripts/test.sh` adds the repository's rules (`scripts/check_repo.py`) and the
+security checks (`check_security.py` on sources, `check_rendered.py` on rendered
+pages), tested in `tests/`. A new security rule needs a test with the attack it
+refuses and a line in [SECURITY-GUIDE.md](SECURITY-GUIDE.md); never loosen a rule
+to make a theme pass. A tag `<name>-vX.Y.Z` on `main` publishes a release; tag only when
 asked.
 
 After a visual change, look at the pages in `fpost-theme dev`: the tests prove
