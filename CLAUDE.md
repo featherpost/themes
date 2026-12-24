@@ -67,8 +67,9 @@ before editing templates. The points that are easiest to break:
 
 - Conventional Commits, scoped by theme: `fix(bep): …`. Sign off with
   `git commit -s` (DCO).
-- The root policy files are in English. `README.md` and
-  each theme's README are for blog owners and are written in Vietnamese first.
+- The root files are in English. `README.vi.md` mirrors `README.md` in
+  Vietnamese: change both together. Each theme's own README is for blog owners
+  and is written in Vietnamese first.
 - Work on a branch (`feat/…`, `fix/…`, `docs/…`, `chore/…`) and open a pull
   request to `main`; squash merge only. The folder structure, the contribution
   process and the merge conditions are in [CONTRIBUTING.md](CONTRIBUTING.md).

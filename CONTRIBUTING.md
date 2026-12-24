@@ -27,6 +27,7 @@ explains the workflow.
 ```
 .
 ├── README.md               for blog owners: the themes and how to install them
+├── README.vi.md            the same in Vietnamese
 ├── CONTRIBUTING.md         this file
 ├── SECURITY.md             how to report a security problem
 ├── CLAUDE.md               instructions for Claude Code

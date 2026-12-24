@@ -1,40 +1,42 @@
 # Featherpost themes
 
-Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư mục trong `themes/` là một theme.
+[Tiếng Việt](README.vi.md)
 
-| Theme | Dành cho | Nét riêng |
+Themes for [Featherpost](https://github.com/featherpost/featherpost). Each folder in `themes/` is one theme.
+
+| Theme | Made for | What sets it apart |
 |---|---|---|
-| [`phuot`](themes/phuot/) | Blog du lịch, đi phượt | Tên blog viết cọ trên ảnh bìa, đường mòn nối các bài, tag là sticker |
-| [`bep`](themes/bep/) | Blog ngành F&B | Bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa |
+| [`phuot`](themes/phuot/) | Travel and road trip blogs | The blog's name brushed over the cover, a trail linking the posts, tags as stickers |
+| [`bep`](themes/bep/) | Food and drink blogs | New posts as order tickets, older ones as a menu, tags as plates |
 
 ![Phượt](themes/phuot/assets/screenshot.png)
 
 ![Bếp](themes/bep/assets/screenshot.png)
 
-## Cài
+## Install
 
-Tải file zip ở trang [Releases](https://github.com/featherpost/themes/releases), hoặc tự đóng gói nếu theme chưa có ở đó (xem bên dưới). Sau đó vào Blog › Theme trong trang quản trị, tải zip lên và kích hoạt.
+Download the zip from [Releases](https://github.com/featherpost/themes/releases), or pack the theme yourself if it is not there yet (see below). Then open Blog › Theme in the admin, upload the zip and activate it.
 
-## Sửa và đóng gói
+## Edit and pack
 
-Cần Rust 1.100 và Python 3.11 trở lên.
+You need Rust 1.100 or later and Python 3.11 or later.
 
 ```bash
-scripts/install-kit.sh                          # cài fpost-theme
-fpost-theme dev themes/phuot --lang vi          # xem thử tại http://127.0.0.1:4000/
-scripts/test.sh phuot                           # chạy bộ test
+scripts/install-kit.sh                          # installs fpost-theme
+fpost-theme dev themes/phuot                    # preview at http://127.0.0.1:4000/
+scripts/test.sh phuot                           # runs the tests
 mkdir -p dist
 fpost-theme pack themes/phuot --out dist        # dist/phuot-<version>.zip
 ```
 
-Khi sửa một theme, tăng `version` trong `theme.toml` của nó trước khi đóng gói.
+When you change a theme, raise `version` in its `theme.toml` before packing.
 
-## Tài liệu
+## Documentation
 
-- [Hướng dẫn đóng góp](CONTRIBUTING.md): cấu trúc thư mục, quy trình đóng góp và merge
-- [Chính sách bảo mật](SECURITY.md)
-- [Theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md) và [hướng dẫn viết theme](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
+- [Contributing](CONTRIBUTING.md): folder structure, contribution process, tests and merging
+- [Security policy](SECURITY.md)
+- [Theme contract](https://github.com/featherpost/featherpost/blob/main/docs/themes.md) and [authoring guide](https://github.com/featherpost/featherpost/blob/main/docs/theme-authoring.md)
 
-## Giấy phép
+## License
 
-AGPL-3.0-only (xem [`LICENSE`](LICENSE)). Font đi kèm: SIL Open Font License 1.1, giấy phép nằm trong `assets/fonts/` của từng theme.
+AGPL-3.0-only (see [`LICENSE`](LICENSE)). Bundled fonts: SIL Open Font License 1.1, with the licence files in each theme's `assets/fonts/`.
