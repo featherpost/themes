@@ -38,3 +38,5 @@ jobs:
           scripts/install-kit.sh
       - name: Test
         run: scripts/test.sh
+      - name: Build the theme store from the releases
+        run: scripts/build_store.py --out "$RUNNER_TEMP/store"

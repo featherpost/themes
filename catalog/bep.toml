@@ -1,0 +1,7 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Bếp", vi = "Bếp" }
+description = { en = "For food and drink blogs: new posts as order tickets, older ones as a menu, tags as plates.", vi = "Cho blog ngành F&B: bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "45221606bd58dfbc3aa4b7aaedb727d76388a898b4a6a266a1e67953fd9fded0"

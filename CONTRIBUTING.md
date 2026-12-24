@@ -34,6 +34,7 @@ explains the workflow.
 ├── CLAUDE.md               instructions for Claude Code
 ├── LICENSE                 AGPL-3.0-only
 ├── .github/                pull request template, test and release workflows
+├── catalog/                what the theme store lists, one file per theme
 ├── scripts/                test.sh, install-kit.sh and the repository's checks
 ├── tests/                  tests of those checks
 ├── dist/                   packed zips (local, ignored by git)
@@ -149,6 +150,22 @@ GitHub tests the theme again, packs it and publishes the zip with its SHA-256
 on the [releases page](https://github.com/featherpost/themes/releases). It
 refuses a tag that is not on `main` or does not match `theme.toml`. Never move
 or reuse a tag: to fix a release, raise the version.
+
+## The theme store
+
+Featherpost's admin lists the themes of `catalog/` and installs them. A release
+is not in the store until its version is listed there:
+
+1. Release the version (above), and copy its SHA-256 from the release.
+2. Open a pull request that adds it **on top** of `[[versions]]` in
+   `catalog/<theme>.toml`. The test downloads the release and refuses another hash.
+3. After the merge, the `Store` workflow builds the index, signs it and publishes
+   it. Blogs see it within an hour, or at once with Refresh.
+
+To withdraw a version, set `yanked = true` in its entry. The store stops
+offering it and warns blogs that have it. Never delete an entry.
+
+Only themes of this project are listed for now.
 
 ## Sign-off and licence
 

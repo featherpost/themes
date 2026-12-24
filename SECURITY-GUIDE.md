@@ -90,6 +90,31 @@ Before running a submitted branch on your own computer, read its changes to
 - [ ] A new `scripts/featherpost-ref` is a commit on Featherpost's `main`, and I
       read what changed in `crates/fp-theme` and `crates/fp-theme-kit`.
 
+## The store's signing key
+
+Blogs trust an index only when it is signed with a key built into Featherpost.
+Whoever holds the private key decides what the store offers to every blog.
+
+- The key in use is the secret `STORE_SIGNING_KEY` of the GitHub environment
+  `theme-store`, limited to `main`. Its public half is `scripts/store-key.pem`.
+- The maintainer keeps one copy of the private key offline (a password manager
+  or a USB drive), because GitHub never shows a secret again.
+- If the key is lost on GitHub, set the secret again from the offline copy.
+- If the key leaks, or every copy is lost: make a new pair, replace the secret
+  and `scripts/store-key.pem`, publish the store again, and release a
+  Featherpost with the new public key only. The store stays closed on a blog
+  until it updates; the blog and its installed themes keep working. After a
+  leak, publish a security advisory: blogs that have not updated still trust
+  the old key.
+
+## Checklist: store
+
+- [ ] The SHA-256 in `catalog/` is the one shown on the release page.
+- [ ] The version was reviewed and released as below.
+- [ ] Titles and descriptions are true, in `en` and `vi`.
+- [ ] A change of `store.yml`, `build_store.py` or `store-key.pem` is reviewed like
+      a change of the key itself.
+
 ## Checklist: release
 
 - [ ] The tag is on the reviewed commit on `main`, and `version` was raised.
@@ -101,7 +126,8 @@ Before running a submitted branch on your own computer, read its changes to
 ## When something goes wrong
 
 1. Confirm the report privately, in the security advisory.
-2. If readers are at risk, mark the release's notes as unsafe at the top and
+2. If readers are at risk, set `yanked = true` in `catalog/` and publish the
+   store, mark the release's notes as unsafe at the top and
    remove its zip. Keep the tag. This is the one case where a file is removed.
 3. Fix it, raise the version, release, then publish the advisory with the
    affected versions and what owners must do: install the new version and
