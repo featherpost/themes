@@ -1,4 +1,5 @@
-# Publishes the theme store: builds it from catalog/, signs index.json and
+# Publishes the theme store: builds it from catalog/, signs index.json
+# (index.signed: the 64-byte Ed25519 signature, then index.json) and
 # deploys to https://featherpost.github.io/themes/store/v1/. Blogs refuse an
 # index that is not signed with the key of scripts/store-key.pem.
 #
@@ -66,11 +67,14 @@ jobs:
           key=$(mktemp)
           trap 'rm -f "$key"' EXIT
           printf '%s\n' "$STORE_SIGNING_KEY" > "$key"
-          index=site/store/v1/index.json
-          openssl pkeyutl -sign -rawin -inkey "$key" -in "$index" -out "$index.sig"
+          store=site/store/v1
+          index="$store/index.json"
+          openssl pkeyutl -sign -rawin -inkey "$key" -in "$index" -out index.sig
           # Never publish what blogs would refuse.
-          openssl pkeyutl -verify -rawin -pubin -inkey scripts/store-key.pem -in "$index" -sigfile "$index.sig"
-          chmod 644 "$index.sig"
+          openssl pkeyutl -verify -rawin -pubin -inkey scripts/store-key.pem -in "$index" -sigfile index.sig
+          # One file, so caches never pair an index with another's signature.
+          cat index.sig "$index" > "$store/index.signed"
+          chmod 644 "$store/index.signed"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site/
