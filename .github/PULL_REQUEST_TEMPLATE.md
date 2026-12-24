@@ -10,5 +10,6 @@
 - [ ] Checked in `fpost-theme dev`: desktop and phone, light and dark, `en` and `vi`, every colour set
 - [ ] `version` raised if the current one was already released
 - [ ] `assets/screenshot.png` still matches the theme
+- [ ] Author checklist in `SECURITY-GUIDE.md` done; `review:` lines explained above
 - [ ] New fonts and images may be redistributed, licence files included
 - [ ] Commits are signed off (`git commit -s`)

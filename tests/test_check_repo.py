@@ -91,50 +91,6 @@ class RepoRules(unittest.TestCase):
         self.write("assets/new.css", "a{}")
         self.assertRefused("already released")
 
-    def test_external_resources_in_css(self):
-        for css in (
-            "a{background:url(https://x.example/a.png)}",
-            "a{background:url( '//x.example/a.png')}",
-            '@import "HTTPS://x.example/a.css";',
-            'a{background:image-set("//x.example/a.png" 1x)}',
-        ):
-            with self.subTest(css):
-                self.write("assets/style.css", css)
-                self.assertRefused("another site")
-
-    def test_css_that_loads_nothing_external(self):
-        self.write("assets/style.css", """/* https://x.example */
-            a{background:url("fonts/a.woff2");mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E")}
-            b{background:url(data:image/png;base64,ab//cd==)}""")
-        self.assertEqual(self.errors(), [])
-
-    def test_external_resources_in_templates(self):
-        for html in (
-            '<img src="https://x.example/a.png">',
-            "<img alt='a > b'\n src='//x.example/a.png'>",
-            "<img src=https://x.example/a.png>",
-            '<img srcset="/a.png 1x, https://x.example/b.png 2x">',
-            '<link rel="stylesheet" href="https://x.example/a.css">',
-            '<iframe src="https://x.example/"></iframe>',
-            '<p style="background:url(https://x.example/a.png)">',
-            "<style>a{background:url(//x.example/a.png)}</style>",
-            '<form action="https://x.example/"></form>',
-        ):
-            with self.subTest(html):
-                self.write("templates/base.html", html)
-                self.assertRefused("another site")
-
-    def test_ordinary_links_are_allowed(self):
-        self.write("templates/base.html", """{# https://x.example #}
-            <a href="https://github.com/featherpost/featherpost">Featherpost</a>
-            <link rel="canonical" href="{{ canonical }}"><img src="{{ asset_url('a.png') }}">
-            <svg xmlns="http://www.w3.org/2000/svg"></svg> text https://x.example""")
-        self.assertEqual(self.errors(), [])
-
-    def test_external_image_in_svg(self):
-        self.write("assets/icon.svg", '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://x.example/a.png"/></svg>')
-        self.assertRefused("another site")
-
 
 if __name__ == "__main__":
     unittest.main()

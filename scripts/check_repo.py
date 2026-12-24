@@ -3,11 +3,9 @@
 
 Usage: scripts/check_repo.py [THEME ...]     (default: every theme)
 
-Finding external addresses is a source check for honest mistakes; it does not
-replace reading the change. Needs Python 3.11 or later, nothing else.
+The security rules are in check_security.py. Python 3.11 or later, no packages.
 """
 
-import re
 import struct
 import subprocess
 import sys
@@ -15,24 +13,6 @@ import tomllib
 from pathlib import Path
 
 SCREENSHOT = (1280, 800)
-# An address on another site: http(s)://… anywhere, or //… where a value starts.
-EXTERNAL = re.compile(r"""https?://(?!www\.w3\.org/)[^\s"'()<>]+|(?<=["'(=\s,])//[^\s"'()<>/]+""", re.I)
-TAG = re.compile(r"""<([a-z][\w:-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>""", re.I)
-STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\s*>", re.I | re.S)
-
-
-def external_in_css(text):
-    return EXTERNAL.findall(re.sub(r"/\*.*?\*/", " ", text, flags=re.S))
-
-
-def external_in_markup(text):
-    """Addresses in <style> and in any tag but <a>, whose links load nothing."""
-    text = re.sub(r"\{#.*?#\}|<!--.*?-->", " ", text, flags=re.S)
-    found = [url for css in STYLE.findall(text) for url in external_in_css(css)]
-    for tag, attributes in TAG.findall(text):
-        if tag.lower() != "a":
-            found += EXTERNAL.findall(attributes)
-    return found
 
 
 def png_size(data):
@@ -95,11 +75,6 @@ def check_theme(root, folder):
         ]
         if not any(font.stem == f or font.stem.startswith(f + "-") for f in families if f):
             error(font.relative_to(theme), "no licence beside it: add OFL-<family>.txt or LICENSE-<family>.txt")
-
-    for pattern, find in (("*.css", external_in_css), ("*.html", external_in_markup), ("*.svg", external_in_markup)):
-        for file in sorted(theme.rglob(pattern)):
-            for url in find(file.read_text(encoding="utf-8", errors="replace")):
-                error(file.relative_to(theme), f"loads from another site: {url}")
     return errors
 
 
