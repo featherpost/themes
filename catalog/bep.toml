@@ -1,5 +1,6 @@
 # What the theme store shows. See CONTRIBUTING.md, "The theme store".
 title = { en = "Bếp", vi = "Bếp" }
+made_for = { en = "Food and drink", vi = "Đồ ăn, quán xá" }
 description = { en = "For food and drink blogs: new posts as order tickets, older ones as a menu, tags as plates.", vi = "Cho blog ngành F&B: bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa." }
 
 [[versions]]

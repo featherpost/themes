@@ -5,9 +5,10 @@ place its theme market will be built.
 
 **State:** two themes, `themes/bep/` and `themes/phuot/`. `catalog/` lists the
 versions offered by the store in Featherpost's admin; `scripts/build_store.py`
-and `.github/workflows/store.yml` publish it, signed. The website and community
-themes are not built. Designs are in `docs/superpowers/specs/`; check their status
-lines before building from them.
+and `.github/workflows/store.yml` publish it, signed, together with the website
+(`website/`, `scripts/build_site.py`; pictures by `scripts/shoot_site.py`, see
+CONTRIBUTING.md). Community themes are not built. Designs are in
+`docs/superpowers/specs/`; check their status lines before building from them.
 
 `docs/` is local only: it is ignored by git and may be missing in a fresh
 clone. Never commit it (no `git add -f`), and do not link to it from committed
@@ -31,7 +32,8 @@ security checks (`check_security.py` on sources, `check_rendered.py` on rendered
 pages), tested in `tests/`. A new security rule needs a test with the attack it
 refuses and a line in [SECURITY-GUIDE.md](SECURITY-GUIDE.md); never loosen a rule
 to make a theme pass. A tag `<name>-vX.Y.Z` on `main` publishes a release; tag only when
-asked. A change of `catalog/` on `main` publishes the store to every blog.
+asked. A change of `catalog/` or `website/` on `main` publishes the store to
+every blog and the website.
 
 After a visual change, look at the pages in `fpost-theme dev`: the tests prove
 that a theme renders, not that it looks right. Include `/posts/kitchen-sink`, a

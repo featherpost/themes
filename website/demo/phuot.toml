@@ -1,0 +1,4 @@
+# The blog on the website's pictures of this theme (scripts/shoot_site.py).
+title = "Đường Đèo"
+description = "Nhật ký những chuyến xe máy, đường vòng và chỗ nghỉ dọc đường."
+posts = ["Ba ngày vòng quanh Hà Giang", "Ngủ lại bản dưới chân đèo", "Xếp đồ cho chuyến đi một tuần", "Đường biển từ Tuy Hòa", "Sửa xe giữa đường"]

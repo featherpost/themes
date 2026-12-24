@@ -85,6 +85,8 @@ Owners keep their habits between themes, so these keys always mean the same:
 
 - A shared key **must** have this type, and a `palette` with `custom` comes with
   `main` and `accent`. **[T]**
+- `templates/base.html` writes a set's two colours as `'key': ['#main', '#accent']`,
+  as in `bep`: [the website](CONTRIBUTING.md#the-website) reads them there.
 - At most 10 options. **[T]** Offer a choice only if owners would really differ;
   otherwise decide for them.
 - The defaults **must** be the theme at its best. The screenshot shows them.

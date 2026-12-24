@@ -31,7 +31,7 @@ SCREENSHOT_MAX = 3 * 1024 * 1024
 NAME = re.compile(r"[a-z0-9-]{1,40}")
 VERSION = re.compile(r"(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})")
 SHA256 = re.compile(r"[0-9a-f]{64}")
-TEXT_MAX = {"title": 60, "description": 200}
+TEXT_MAX = {"title": 60, "made_for": 40, "description": 200}
 
 
 class StoreError(Exception):
@@ -43,7 +43,7 @@ def order(version):
 
 
 def read_entry(file):
-    """One catalog file, checked: {name, title, description, versions}."""
+    """One catalog file, checked: {name, title, made_for, description, versions}."""
 
     def need(ok, message):
         if not ok:
@@ -54,7 +54,7 @@ def read_entry(file):
     except ValueError as e:
         raise StoreError(f"catalog/{file.name}: {e}") from e
     need(NAME.fullmatch(file.stem), "the file name must be a theme name")
-    need(set(entry) == {"title", "description", "versions"}, "needs exactly title, description and versions")
+    need(set(entry) == {*TEXT_MAX, "versions"}, "needs exactly title, made_for, description and versions")
     for key, limit in TEXT_MAX.items():
         text = entry[key]
         need(isinstance(text, dict) and set(text) == {"en", "vi"}, f"{key} needs en and vi")

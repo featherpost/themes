@@ -1,0 +1,144 @@
+/* The website of the themes. A page's own colours (--main and a dot's --m and --a)
+   come from the theme, written by scripts/build_site.py. */
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-latin-400-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-latin-600-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-600-normal.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Literata;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2122}
+@font-face{font-family:Literata;font-weight:600;font-display:swap;src:url(fonts/literata-vietnamese-600-normal.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+
+/* Each theme's name in its own font. A theme without a rule here gets Literata. */
+@font-face{font-family:"Bricolage Grotesque";font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Bricolage Grotesque";font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Protest Revolution";font-display:swap;src:url(fonts/protest-revolution-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Protest Revolution";font-display:swap;src:url(fonts/protest-revolution-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+.name{font-family:Literata,serif;font-weight:600}
+.name-bep{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em}
+.name-phuot{font-family:"Protest Revolution",cursive;font-weight:400}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1d22);--ink:light-dark(#20242c,#eceef2);--soft:light-dark(#586070,#a9b0bd);--line:light-dark(#dfe2e8,#373b44);--hover:light-dark(#eef1f6,#272a31);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2{line-height:1.25;margin:0;text-wrap:balance;font-family:Literata,serif;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Top bar and footer */
+.top{display:flex;align-items:center;gap:0 28px;padding:12px var(--pad);border-bottom:1px solid var(--line)}
+.top a{padding:8px 0;text-decoration:none;white-space:nowrap}
+.top a:hover{text-decoration:underline}
+.top .home{display:flex;align-items:center;gap:8px;font-weight:600;margin-right:auto}
+.home svg{width:26px;height:26px;flex:none}
+.short{display:none}
+.switch{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:8px}
+.switch:hover{background:var(--line)}
+.switch:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.switch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* The icon is the layout in use. */
+.is-list,body:has(#list:checked) .is-grid{display:none}
+body:has(#list:checked) .is-list{display:block}
+.foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad);border-top:1px solid var(--line);color:var(--soft)}
+.foot span{margin-right:auto}
+
+/* The themes, as a grid */
+.files{padding:clamp(24px,3.4vw,44px) var(--pad) 72px}
+.files h1{font-size:clamp(1.5rem,2.6vw,2rem)}
+.files ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.file{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;padding:12px 12px 14px;border-radius:14px;text-decoration:none}
+.file:hover{background:var(--hover)}
+.file img{grid-column:1/-1;width:100%;border-radius:8px;box-shadow:0 0 0 1px var(--line);margin-bottom:10px}
+.file .name{font-size:2rem;line-height:1.3}
+.for{grid-column:1/-1;color:var(--soft)}
+.dots{display:flex;gap:5px;grid-column:2;grid-row:2}
+.dots i{width:20px;height:20px;border-radius:50%;background:linear-gradient(115deg,var(--m) 50%,var(--a) 50%)}
+.cols,.file .num{display:none}
+
+/* The themes, as a list */
+body:has(#list:checked){
+ .files ul{grid-template-columns:1fr;gap:0;margin-top:0}
+ .files li{border-bottom:1px solid var(--line)}
+ .file,.cols{display:grid;grid-template-columns:clamp(200px,22vw,300px) minmax(6rem,1fr) 1.3fr 130px 5.5rem 5.5rem;gap:24px;align-items:center;padding:14px 12px}
+ .cols{margin-top:18px;padding-block:8px;color:var(--soft);font-size:.9375rem;border-bottom:1px solid var(--line)}
+ .file{border-radius:0}
+ .file img{grid-column:auto;margin:0;border-radius:5px}
+ .for,.dots{grid-area:auto}
+ .file .num{display:block}
+}
+@media (max-width:1020px){
+ .files ul{gap:8px 20px}
+ .file{padding:10px 0}
+ body:has(#list:checked){
+  .cols,.file .num{display:none}
+  .file{grid-template-columns:clamp(130px,42vw,280px) 1fr;grid-template-rows:1fr auto 1fr;gap:2px 16px;padding:14px 0}
+  .file img{grid-row:1/4}
+  .file .name{align-self:end}
+  .dots{align-self:start;margin-top:6px}
+ }
+}
+
+/* How to install */
+.install{display:grid;grid-template-columns:4fr 8fr;gap:24px clamp(28px,4vw,64px);padding:clamp(44px,6vw,84px) var(--pad);border-top:1px solid var(--line)}
+.install h2{font-size:clamp(1.6rem,3vw,2.25rem)}
+.install h2+p{color:var(--soft);margin-top:10px;max-width:32em}
+.install ol{margin:0;padding:0;list-style:none;counter-reset:step;max-width:44em}
+.install li{counter-increment:step;display:grid;grid-template-columns:2.2em 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.install li:first-child{padding-top:4px}
+.install li::before{content:counter(step);grid-row:1/3;font:600 1.25rem/1.3 Literata,serif}
+.install li span{grid-column:2;color:var(--soft)}
+.install ol+p{margin-top:20px;max-width:44em}
+@media (max-width:860px){.install{grid-template-columns:1fr}}
+
+/* One theme: choices on the left, the blog on the right */
+.room{min-height:100dvh;display:grid;grid-template-columns:340px 1fr}
+.panel{padding:18px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.back{display:flex;justify-content:space-between;gap:20px}
+.back a{padding:4px 0}
+.panel h1{font-size:4rem;line-height:1.15}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+.sets{display:flex;flex-wrap:wrap;gap:8px}
+.sets label{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border:1px solid var(--line);border-radius:99px}
+.sets label:hover{border-color:currentColor}
+.sets input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sets label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sets label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:linear-gradient(115deg,var(--m) 50%,var(--a) 50%)}
+.btn{padding:11px 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;text-decoration:none}
+.btn:hover{opacity:.88}
+.panel details{border-top:1px solid var(--line);padding-top:12px}
+.panel summary{cursor:pointer;font-weight:600;min-height:32px}
+.panel ol{margin:8px 0 0;padding-left:1.3em}
+.panel li{padding:3px 0}
+.panel dl{margin:6px 0 0;font-size:.9375rem}
+.panel dl div{display:grid;grid-template-columns:6.5em 1fr;gap:4px 12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.panel dt{font-weight:600}
+.panel dd{margin:0;overflow-wrap:anywhere}
+.stage{position:sticky;top:0;height:100dvh;background:var(--main,#3a4252);transition:background-color .35s;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;place-items:center;padding:clamp(16px,3vw,44px);min-width:0}
+.tools{display:flex;gap:8px 28px}
+.tools .sets{flex-wrap:nowrap}
+.tools label{padding:4px 14px;color:#fff;border-color:#ffffff90}
+.tools label:has(:checked){background:#fff;color:#20242c;border-color:#fff}
+.tools label:has(:focus-visible){outline-color:#fff}
+.stage img{display:none;border-radius:10px}
+.stage .desktop{width:min(100%,calc((100dvh - 150px)*1.6))}
+.stage .phone{height:min(780px,calc(100dvh - 150px));width:auto;border:6px solid #20242c;border-radius:28px}
+@media (max-width:860px){
+ .room{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .stage{order:-1;z-index:1;height:50dvh;padding:10px;gap:8px}
+ .stage .desktop{width:min(100%,calc((50dvh - 74px)*1.6))}
+ .stage .phone{height:calc(50dvh - 74px);border-width:3px;border-radius:14px}
+ .tools{gap:8px}
+ .tools label{padding:2px 11px;font-size:.9375rem}
+}
+@media (max-width:480px){
+ .top{gap:0 10px;font-size:.9375rem}
+ .top .home{gap:6px}
+ .long{display:none}
+ .short{display:inline}
+}
+@media (max-width:374px){.top{gap:0 7px;font-size:.875rem}.home svg{width:20px}.tools label{padding:2px 8px;font-size:.875rem}}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}}

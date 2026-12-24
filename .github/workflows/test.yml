@@ -39,4 +39,6 @@ jobs:
       - name: Test
         run: scripts/test.sh
       - name: Build the theme store from the releases
-        run: scripts/build_store.py --out "$RUNNER_TEMP/store"
+        run: scripts/build_store.py --out "$RUNNER_TEMP/site/store/v1"
+      - name: Build the website
+        run: scripts/build_site.py --store "$RUNNER_TEMP/site/store/v1" --out "$RUNNER_TEMP/site"

@@ -36,7 +36,8 @@ and holds the conventions; read it before you start one.
 ├── CLAUDE.md               instructions for Claude Code
 ├── LICENSE                 AGPL-3.0-only
 ├── .github/                pull request template, test and release workflows
-├── catalog/                what the theme store lists, one file per theme
+├── catalog/                what the theme store and the website list, one file per theme
+├── website/                styles, fonts and pictures of the website, and its demo blogs
 ├── scripts/                test.sh, install-kit.sh and the repository's checks
 ├── tests/                  tests of those checks
 ├── dist/                   packed zips (local, ignored by git)
@@ -166,13 +167,46 @@ is not in the store until its version is listed there:
 1. Release the version (above), and copy its SHA-256 from the release.
 2. Open a pull request that adds it **on top** of `[[versions]]` in
    `catalog/<theme>.toml`. The test downloads the release and refuses another hash.
+   When the look changed, take [the website's pictures](#the-website) again in the
+   same pull request.
 3. After the merge, the `Store` workflow builds the index, signs it and publishes
-   it. Blogs see it within an hour, or at once with Refresh.
+   it with the website. Blogs see it within an hour, or at once with Refresh.
 
 To withdraw a version, set `yanked = true` in its entry. The store stops
 offering it and warns blogs that have it. Never delete an entry.
 
 Only themes of this project are listed for now.
+
+## The website
+
+<https://featherpost.github.io/themes/> shows the themes the store offers, in
+Vietnamese and, below `en/`, in English. `scripts/build_site.py` writes it from the
+store, `catalog/` and `website/`; the `Store` workflow publishes both together.
+Versions, sizes and colour sets come from the released zips, so only the pictures
+are made by hand:
+
+```bash
+scripts/shoot_site.py bep          # website/img/bep/: every set, light and dark, desktop and phone
+```
+
+It needs `fpost-theme` and Chrome, Chromium, Edge or Brave. Run it on the released
+source and look at the pictures before you commit them. A missing picture fails the
+test; an outdated one does not.
+
+For a new theme, also add:
+
+- `website/demo/<theme>.toml` and `.webp`: the name, posts and cover of the blog in
+  the pictures. Without them the pictures show Featherpost's sample blog.
+- a `.name-<theme>` rule in `website/site.css`, and the font with its licence in
+  `website/fonts/`, to write the theme's name in its own font.
+
+To see the website on your computer:
+
+```bash
+scripts/build_store.py --out /tmp/pages/themes/store/v1
+scripts/build_site.py --store /tmp/pages/themes/store/v1 --out /tmp/pages/themes
+python3 -m http.server --directory /tmp/pages      # http://127.0.0.1:8000/themes/
+```
 
 ## Sign-off and licence
 

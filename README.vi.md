@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư mục trong `themes/` là một theme.
+Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư mục trong `themes/` là một theme. Xem và thử tại **<https://featherpost.github.io/themes/>**.
 
 | Theme | Dành cho | Nét riêng |
 |---|---|---|
@@ -15,7 +15,9 @@ Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư 
 
 ## Cài
 
-Tải file zip ở trang [Releases](https://github.com/featherpost/themes/releases), hoặc tự đóng gói nếu theme chưa có ở đó (xem bên dưới). Sau đó vào Blog › Theme trong trang quản trị, tải zip lên và kích hoạt.
+Trong trang quản trị, mở Blog › Theme › Kho theme rồi bấm Cài (Featherpost 0.4.0-rc.9 trở lên).
+
+Với Featherpost cũ hơn, tải file zip ở trang [Releases](https://github.com/featherpost/themes/releases), hoặc tự đóng gói nếu theme chưa có ở đó (xem bên dưới). Sau đó vào Blog › Theme trong trang quản trị, tải zip lên và kích hoạt.
 
 ## Sửa và đóng gói
 

@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md)
 
-Themes for [Featherpost](https://github.com/featherpost/featherpost). Each folder in `themes/` is one theme.
+Themes for [Featherpost](https://github.com/featherpost/featherpost). Each folder in `themes/` is one theme. See and try them at **<https://featherpost.github.io/themes/en/>**.
 
 | Theme | Made for | What sets it apart |
 |---|---|---|
@@ -15,7 +15,9 @@ Themes for [Featherpost](https://github.com/featherpost/featherpost). Each folde
 
 ## Install
 
-Download the zip from [Releases](https://github.com/featherpost/themes/releases), or pack the theme yourself if it is not there yet (see below). Then open Blog › Theme in the admin, upload the zip and activate it.
+In the admin, open Blog › Theme › Theme store and press Install (Featherpost 0.4.0-rc.9 or later).
+
+With an older Featherpost, download the zip from [Releases](https://github.com/featherpost/themes/releases), or pack the theme yourself if it is not there yet (see below). Then open Blog › Theme in the admin, upload the zip and activate it.
 
 ## Edit and pack
 
