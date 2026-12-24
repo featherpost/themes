@@ -15,3 +15,5 @@ A food and beverage theme: new posts as order tickets, older ones as a menu, tag
 ## Giấy phép
 
 AGPL-3.0-only (xem `LICENSE`). Font Bricolage Grotesque: SIL Open Font License 1.1 (xem `assets/fonts/`).
+
+Ảnh trong `assets/screenshot.png`: [Carli Jeen](https://unsplash.com/photos/UWRqlJcDCXA) và [Webvilla](https://unsplash.com/photos/hv1MrBzGGNY), theo [giấy phép Unsplash](https://unsplash.com/license).
