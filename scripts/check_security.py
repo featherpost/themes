@@ -70,6 +70,7 @@ class Markup(HTMLParser):
         self.expressions, self.text_options = expressions, text_options
         self.hosts, self.frames = hosts, frames
         self.problems, self.links, self.in_style = [], [], False
+        self.form = None  # the open form: "search", "scheme" or "other"
 
     def problem(self, message):
         self.problems.append((self.getpos()[0], MARK.sub("{{…}}", message)))
@@ -102,13 +103,11 @@ class Markup(HTMLParser):
                 if rel not in LINK_RELS:
                     self.problem(f'<link rel="{rel}"> is not allowed')
         if tag == "form":
-            if values.get("method", "get").lower() != "get":
-                self.problem("a form may only use GET, for the search")
-            action = values.get("action", "")
-            m = MARK.fullmatch(action.strip())
-            target = self.expressions[int(m.group(1))].strip(" -+\n") if m else action
-            if target not in ("nav.search", "/search"):
-                self.problem(f"a form may only go to nav.search, not {target!r}")
+            self.open_form(values)
+        elif self.form == "scheme":
+            self.scheme_control(tag, values)
+        if "form" in values:
+            self.problem("attribute form= is not allowed: it adds a field to a form elsewhere on the page")
         if tag == "input" and values.get("type", "text").lower() in FORBIDDEN_INPUTS:
             self.problem(f'<input type="{values["type"]}"> is not allowed: a theme must not ask for personal data')
         if re.search("=\\s*\ue000", self.get_starttag_text() or ""):
@@ -128,6 +127,42 @@ class Markup(HTMLParser):
 
     handle_startendtag = handle_starttag
 
+    def expression(self, value):
+        """The template's expression when `value` is nothing else, else `value`."""
+        m = MARK.fullmatch(value.strip())
+        return self.expressions[int(m.group(1))].strip(" -+\n") if m else value
+
+    def open_form(self, values):
+        """Two forms exist: the search and the light/dark button."""
+        if self.form:
+            self.problem("a form inside a form is not allowed")
+        method, target = values.get("method", "get").lower(), self.expression(values.get("action", ""))
+        self.form = "other"
+        if target in ("color_scheme.action", "/color-scheme"):
+            self.form = "scheme"
+            if method != "post":
+                self.problem("the light/dark form must use POST")
+        elif target not in ("nav.search", "/search"):
+            self.problem(f"a form may only go to nav.search or color_scheme.action, not {target!r}")
+        elif method != "get":
+            self.problem("the search form must use GET")
+        else:
+            self.form = "search"
+
+    def scheme_control(self, tag, values):
+        """The light/dark form sends the choice and the page to return to, nothing the reader typed."""
+        kind, name, value = values.get("type", "").lower(), values.get("name"), values.get("value", "")
+        if tag == "input":
+            back = self.expression(value)
+            own_page = back == "color_scheme.back" or re.match(r"/(?![/\\])", back) and not MARK.search(back)
+            if kind != "hidden" or name != "back" or not own_page:
+                self.problem('the light/dark form may only hold <input type="hidden" name="back" value="{{ color_scheme.back }}">')
+        elif tag == "button":
+            if kind not in ("", "submit") or name != "scheme" or value not in ("light", "dark"):
+                self.problem('a button of the light/dark form must be name="scheme" with the value light or dark')
+        elif tag in ("select", "textarea"):
+            self.problem(f"<{tag}> is not allowed in the light/dark form")
+
     def address(self, tag, name, value):
         url = normalise(value)
         if name in URL_ATTRIBUTES:
@@ -145,6 +180,13 @@ class Markup(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "style":
             self.in_style = False
+        if tag == "form":
+            self.form = None
+
+    def close(self):
+        super().close()
+        if self.form:
+            self.problem("a form must end in the file it starts in")
 
     def handle_data(self, data):
         if self.in_style:
