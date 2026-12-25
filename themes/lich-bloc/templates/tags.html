@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ t('tags.title') }} | {{ site.title }}{% endblock %}
+{% block content %}<div class="wrap cloud-page">
+<h1 class="big">{{ t('tags.title') }}</h1>
+{% if tags %}{% include "_cloud.html" %}{% endif %}
+</div>{% endblock %}
