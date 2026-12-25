@@ -30,6 +30,10 @@ a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}:is(
 .desc{margin:12px auto 0;padding-inline:20px;max-width:46ch;color:var(--soft);font-size:18px}
 .mast.bare{background:var(--steel);padding-block:56px 48px}
 .nav{background:var(--red);position:sticky;top:0;z-index:5}.nav .wrap{display:flex;justify-content:center;gap:8px}.nav a{display:flex;align-items:center;min-height:52px;padding:0 20px;color:#fff;text-decoration:none;font-weight:600}.nav a:hover{background:var(--red-dark)}.nav a[aria-current]{box-shadow:inset 0 -5px #fff}
+/* The light/dark button. A browser without light-dark() has one ground, so no button. */
+.scheme{display:none}.nav a{white-space:nowrap}.nav button{display:flex;align-items:center;justify-content:center;min-height:52px;min-width:44px;padding:0 20px;border:0;background:none;color:#fff;cursor:pointer}.nav button:hover{background:var(--red-dark)}@media(max-width:760px){.nav button{padding:0 12px}}
+@supports (color:oklch(from red l c h)) and (color:light-dark(red,red)){:root.light{color-scheme:light}:root.dark{color-scheme:dark}.scheme{display:flex}:root:not(.dark) .to-light{display:none}}
+@media(prefers-color-scheme:dark){:root:not(.light,.dark) .to-light{display:flex}:root:not(.light,.dark) .to-dark{display:none}}
 .pic{overflow:hidden;border-radius:4px}.pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
 .lead.no-cover{grid-template-columns:minmax(0,860px)!important}.name-small{font-size:clamp(36px,4.6vw,58px)!important}.home:not(.bare).no-logo .brand{padding-top:28px}.lead{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center;padding-block:56px}.lead h2,.post-head h1{font:700 clamp(34px,4.2vw,56px)/1.08 var(--head);letter-spacing:-.02em;text-wrap:balance}.lead .sum,.post-head .sum{font:20px/1.55 var(--body);margin:18px 0}
 .meta{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;color:var(--soft)}.tags{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px;font-weight:600}.tags a{padding:5px 0}
@@ -88,3 +92,4 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 .lead{grid-template-columns:1fr;gap:20px;padding-block:20px 36px}.lead .pic{order:-1}.lead .sum,.post-head .sum{font-size:18px;margin:12px 0}.tickets::before{left:-8px;right:-8px}.pass{padding:28px 0 40px}.sec{font-size:27px}.block{margin-top:48px}.menu{gap:28px}.thumb{width:72px;height:72px}.dish{gap:14px}.line :is(h2,h3){font-size:18px}
 .plates,.cloud-page .plates{gap:20px}.s1{--d:60px}.s2{--d:72px}.s3,.cloud-page .s3{--d:92px}.s4,.cloud-page .s4{--d:118px}.s5,.cloud-page .s5{--d:150px}
 .big{margin-top:32px}.post-head,.post-head.no-cover{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}.near{grid-template-columns:1fr}.near .newer{grid-column:auto}.prose{font-size:calc(18px*var(--font-scale,1))}}
+@media(max-width:360px){.nav a{padding:0 7px}}
