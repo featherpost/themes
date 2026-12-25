@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t('error.not_found_title') }} | {{ site.title }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block canonical %}{% endblock %}
+{% block content %}<div class="wall stand">
+<h1 class="big">{{ t('error.not_found_title') }}</h1>
+<p>{{ t('error.not_found_body') }}</p>
+{% set value = '' %}{% include "_search_form.html" %}
+<p><a class="button ghost" href="{{ nav.home }}">{{ t('error.back_home') }}</a></p>
+</div>{% endblock %}

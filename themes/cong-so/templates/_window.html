@@ -1,0 +1,7 @@
+{# One post as a window. Without a picture its blind is half down. #}
+<article class="window{% if wide %} wide{% if not item.cover %} bare{% endif %}{% endif %}">{% if item.cover %}<div class="pic">{% include "_cover.html" %}</div>
+{% else %}<div class="blind" aria-hidden="true"></div>
+{% endif %}<div class="in"><h2><a href="{{ item.url }}">{% include "_title.html" %}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</div></article>

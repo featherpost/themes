@@ -1,0 +1,1 @@
+{% if item.summary %}<p class="sum">{% if item.summary_marks is defined %}{% for p in item.summary_marks %}{% if p.marked %}<mark>{{ p.text }}</mark>{% else %}{{ p.text }}{% endif %}{% endfor %}{% else %}{{ item.summary }}{% endif %}</p>{% endif %}

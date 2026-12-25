@@ -1,0 +1,11 @@
+{# The sign on the roof is sized by its length, and by its longest word so that no
+   word is broken. #}
+{% set longest = site.title|split|map('length')|max %}{% set n = site.title|length %}
+<header class="sky"><i class="sun"></i><i class="cloud"></i><i class="cloud b"></i>
+<div class="bar"><div class="wrap">{% if site.logo %}<a class="brand" href="{{ nav.home }}" aria-label="{{ site.title }}">{% if site.logo %}<span class="logo"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}</a>{% endif %}
+<nav class="nav" aria-label="{{ t('nav.menu') }}">
+{% include "_nav_links.html" %}
+</nav></div></div>
+{% if site.description %}<p class="desc">{{ site.description }}</p>
+{% endif %}<div class="wrap"><p class="sign {% if n <= 13 %}n1{% elif n <= 20 and longest <= 14 %}n2{% elif n <= 36 and longest <= 16 %}n3{% else %}n4{% endif %}" aria-hidden="true">{{ site.title }}</p></div>
+<div class="roof"></div></header>

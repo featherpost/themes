@@ -1,0 +1,4 @@
+{% if older or newer %}<nav class="near" aria-label="{{ t('nav.posts') }}">
+{% if older %}<a href="{{ older.url }}"><span>{{ t('post.previous') }}</span><b>{{ older.title }}</b></a>
+{% endif %}{% if newer %}<a class="newer" href="{{ newer.url }}"><span>{{ t('post.next') }}</span><b>{{ newer.title }}</b></a>
+{% endif %}</nav>{% endif %}
