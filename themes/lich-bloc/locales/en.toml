@@ -4,6 +4,8 @@
 "nav.search" = "Search"
 "nav.feed" = "RSS"
 "nav.menu" = "Main menu"
+"nav.dark" = "Switch to dark"
+"nav.light" = "Switch to light"
 "search.placeholder" = "Search posts"
 "home.empty" = "No posts yet."
 "page.newer" = "Newer posts"
