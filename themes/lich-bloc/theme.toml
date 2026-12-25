@@ -1,0 +1,42 @@
+name = "lich-bloc"
+version = "1.0.0"
+featherpost = "1"
+license = "AGPL-3.0-only"
+
+[[options]]
+key = "palette"
+type = "select"
+default = "xanh"
+label = { en = "Colour set", vi = "Bộ màu" }
+choices = [
+  { value = "xanh", label = { en = "Blue and red", vi = "Xanh và đỏ" } },
+  { value = "la", label = { en = "Green and red", vi = "Xanh lá và đỏ" } },
+  { value = "do", label = { en = "Red and gold", vi = "Đỏ và vàng" } },
+  { value = "tim", label = { en = "Violet and orange", vi = "Tím và cam" } },
+  { value = "nau", label = { en = "Coffee and teal", vi = "Cà phê và xanh cổ vịt" } },
+  { value = "custom", label = { en = "My own colours", vi = "Tự chọn" } },
+]
+
+[[options]]
+key = "main"
+type = "color"
+default = "#1c46b8"
+label = { en = "Main colour (with My own colours)", vi = "Màu chính (khi Bộ màu là Tự chọn)" }
+
+[[options]]
+key = "accent"
+type = "color"
+default = "#e0263c"
+label = { en = "Accent colour (with My own colours)", vi = "Màu nhấn (khi Bộ màu là Tự chọn)" }
+
+[[options]]
+key = "torn_edges"
+type = "boolean"
+default = true
+label = { en = "Tear the lower edge of the leaves", vi = "Xé mép dưới tờ lịch" }
+
+[[options]]
+key = "show_toc"
+type = "boolean"
+default = true
+label = { en = "Show the table of contents", vi = "Hiện mục lục" }

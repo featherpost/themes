@@ -1,0 +1,4 @@
+{# Small leaves: the tag, and the number of its posts. #}
+<ul class="keys">
+{% for tag in tags %}<li><a href="{{ tag.url }}"><b>{{ tag.name }}</b><span aria-hidden="true">{{ tag.count }}</span><i class="vh"> {% if tag.count == 1 %}{{ t('tag.posts_one') }}{% else %}{{ t('tag.posts', n=tag.count) }}{% endif %}</i></a></li>
+{% endfor %}</ul>

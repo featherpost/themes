@@ -1,0 +1,12 @@
+{# The newest post on the calendar. The picture is the blog's cover, else the post's. #}
+{% set item = lead %}{# The shown date taken apart: "2 tháng 12, 2026" or "December 2, 2026". It is already
+   in the blog's own time zone, which `published_at` is not. #}
+{% set d = item.published_at|date|replace(',', '')|split(' ')|list %}{% if site.language == 'vi' %}{% set day = d[0] %}{% set month = t('post.month', month=d[2]) %}{% set year = d[3] %}{% else %}{% set day = d[1] %}{% set month = t('post.month', month=d[0]) %}{% set year = d[2] %}{% endif %}
+<article class="pad"><div class="bind" aria-hidden="true"><i></i><i></i></div>
+{% if site.cover %}<div class="cover"><img class="at-{{ site.cover.position }}" src="{{ site.cover.url }}" alt="" width="{{ site.cover.width }}" height="{{ site.cover.height }}" fetchpriority="high" decoding="async"></div>
+{% elif lead.cover %}<div class="cover">{% set sizes = "(max-width: 1160px) 100vw, 1160px" %}{% set eager = true %}{% include "_cover.html" %}</div>
+{% endif %}<div class="lead"><div class="day" aria-hidden="true"><span>{{ month }}</span><b>{{ day }}</b><span>{{ year }}</span></div>
+<div><h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</div></div></article>

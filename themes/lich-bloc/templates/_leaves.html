@@ -1,0 +1,11 @@
+{# Leaves, newest first. A month's name comes before its first leaf, but not with
+   `flat`: search results are sorted by how well they match, not by date. #}
+{% set seen = namespace(month='') %}{% set sizes = "(max-width: 760px) 60vw, 220px" %}{% set eager = false %}<div class="leaves">
+{% for item in posts %}{# The shown date taken apart: "2 tháng 12, 2026" or "December 2, 2026". It is already in the blog's own time zone, which `published_at` is not. #}
+{% set d = item.published_at|date|replace(',', '')|split(' ')|list %}{% if site.language == 'vi' %}{% set day = d[0] %}{% set month = t('post.month', month=d[2]) %}{% set year = d[3] %}{% else %}{% set day = d[1] %}{% set month = t('post.month', month=d[0]) %}{% set year = d[2] %}{% endif %}{% if flat is defined %}{% elif month ~ year != seen.month %}<h2 class="month">{{ month }}{% if site.language == 'vi' %},{% endif %} {{ year }}</h2>
+{% set seen.month = month ~ year %}{% endif %}<article class="leaf"><div class="face"><b aria-hidden="true">{{ day }}</b>{% if item.cover %}<div class="pic">{% include "_cover.html" %}</div>{% endif %}</div>
+<h{{ 2 if flat is defined else 3 }}><a href="{{ item.url }}">{% include "_title.html" %}</a></h{{ 2 if flat is defined else 3 }}>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_tags.html" %}</article>
+{% endfor %}</div>
