@@ -4,6 +4,10 @@ made_for = { en = "Travel and road trips", vi = "Du lịch, đi phượt" }
 description = { en = "For travel and road trip blogs: the blog's name brushed over the cover, a trail linking the posts, tags as stickers.", vi = "Cho blog du lịch, đi phượt: tên blog viết cọ trên ảnh bìa, đường mòn nối các bài, tag là sticker." }
 
 [[versions]]
+version = "1.0.2"
+sha256 = "97d3437ea65bd51130cd1feff89874399952f596973a44e75f655ebb96e73e1c"
+
+[[versions]]
 version = "1.0.1"
 sha256 = "3362c5306dc0c2f903cc131ba6fd955c7f935fbb91cbf5412ba7a96c2128b829"
 
