@@ -1,0 +1,5 @@
+{# Rails with three badges each. #}
+{% set sizes = "(max-width: 760px) 100vw, 340px" %}{% set eager = false %}{% for row in posts|batch(3) %}<div class="rack">
+{% for item in row %}{% include "_badge.html" %}
+{% endfor %}</div>
+{% endfor %}

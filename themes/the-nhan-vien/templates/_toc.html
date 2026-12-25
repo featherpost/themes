@@ -1,0 +1,3 @@
+<ol>
+{% for heading in post.outline %}<li class="toc-level-{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+{% endfor %}</ol>

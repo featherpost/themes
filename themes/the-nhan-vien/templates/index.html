@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if section == "home" %}{{ site.title }}{% else %}{{ t('nav.posts') }} | {{ site.title }}{% endif %}{% endblock %}
+{#- The blog's cover is on the front page only, and is its share image. #}
+{% block meta %}{{ super() }}{% if site.cover and section == "home" %}
+<meta property="og:image" content="{{ site.cover.share_url }}">{% endif %}{% endblock %}
+{% block header %}{% if section == "home" %}{% set bare = true %}{% include "_header.html" %}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% if section == "home" %}{% include "_hero.html" %}
+<div class="wrap">{% if not lead %}<p class="empty">{{ t('home.empty') }}</p>{% endif %}
+{% include "_rack.html" %}
+{% include "_paging.html" %}</div>
+{% if tags %}<section class="board"><div class="wrap"><h2 class="sec">{{ t('home.tags') }}</h2>
+{% include "_cloud.html" %}
+</div></section>{% endif %}
+{% else %}<div class="wrap"><h1 class="big">{{ t('nav.posts') }}</h1>
+{% if posts %}{% include "_rack.html" %}
+{% else %}<p class="empty">{{ t('home.empty') }}</p>
+{% endif %}{% include "_paging.html" %}
+</div>{% endif %}{% endblock %}

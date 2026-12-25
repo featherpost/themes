@@ -1,0 +1,1 @@
+{% if item.title_marks is defined %}{% for p in item.title_marks %}{% if p.marked %}<mark>{{ p.text }}</mark>{% else %}{{ p.text }}{% endif %}{% endfor %}{% else %}{{ item.title }}{% endif %}
