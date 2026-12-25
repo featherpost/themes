@@ -3,8 +3,8 @@
 Themes for [Featherpost](https://github.com/featherpost/featherpost), and the
 place its theme market will be built.
 
-**State:** two themes, `themes/bep/` and `themes/phuot/`. `catalog/` lists the
-versions offered by the store in Featherpost's admin; `scripts/build_store.py`
+**State:** six themes in `themes/`: `bep`, `phuot`, `the-nhan-vien`, `ho-so`,
+`cong-so` and `lich-bloc`. `catalog/` lists the versions offered by the store in Featherpost's admin; `scripts/build_store.py`
 and `.github/workflows/store.yml` publish it, signed, together with the website
 (`website/`, `scripts/build_site.py`; pictures by `scripts/shoot_site.py`, see
 CONTRIBUTING.md). Community themes are not built. Designs are in
@@ -37,7 +37,7 @@ every blog and the website.
 
 After a visual change, look at the pages in `fpost-theme dev`: the tests prove
 that a theme renders, not that it looks right. Include `/posts/kitchen-sink`, a
-phone width, light and dark mode (both themes use CSS `light-dark()`), both
+phone width, light and dark mode (every theme uses CSS `light-dark()`), both
 languages and every `palette` value.
 
 ## Layout
