@@ -4,7 +4,8 @@
 Usage: scripts/check_rendered.py THEME [...]
 
 Starts `fpost-theme dev` on a free local port and reads every sample page, in
-both languages, with every choice of every option. This finds an address the
+both languages, with every choice of every option, and for a reader who chose
+the light or the dark page. This finds an address the
 template puts together from pieces, which the source check cannot see.
 FPOST_THEME names another fpost-theme binary.
 """
@@ -69,9 +70,10 @@ def check(root, kit, name):
             return response.status, response.read().decode("utf-8")
 
         errors, count = {}, 0
-        for values in option_sets(options):
+        sets = option_sets(options)
+        for values, scheme in [(v, "auto") for v in sets] + [(sets[0], "light"), (sets[0], "dark")]:
             for lang in ("en", "vi"):
-                form = {"lang": lang, "branding": "on"}
+                form = {"lang": lang, "branding": "on", "scheme": scheme}
                 form |= {f"opt.{k}": str(v).lower() if isinstance(v, bool) else v for k, v in values.items()}
                 status, _ = get("/_kit/set?" + urlencode(form))
                 if status != 303:
