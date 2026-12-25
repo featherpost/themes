@@ -1,0 +1,5 @@
+{# `bare`: the front page, where the name stands in the hero instead. #}
+<header class="bar"><div class="wrap">{% if site.logo or not bare is defined %}<a class="brand{% if site.title|length > 30 %} long{% endif %}" href="{{ nav.home }}"{% if bare is defined %} aria-label="{{ site.title }}"{% endif %}>{% if site.logo %}<span class="logo"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}{% if not bare is defined %}<span>{{ site.title }}</span>{% endif %}</a>{% endif %}
+<nav class="nav" aria-label="{{ t('nav.menu') }}">
+{% include "_nav_links.html" %}
+</nav></div></header>

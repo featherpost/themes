@@ -1,0 +1,4 @@
+{# `first`: 1 on the front page, where the newest post is the folder before. #}
+{% set sizes = "150px" %}{% set eager = false %}<div class="stack">
+{% for item in posts %}{% set k = (loop.index0 + first) % 4 %}{% set x = k %}{% include "_folder.html" %}
+{% endfor %}</div>

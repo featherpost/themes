@@ -1,0 +1,14 @@
+{# The blog's name is sized by its longest word, so that a word is not broken. #}
+{% set longest = site.title|split|map('length')|max %}{% set long = site.title|length > 30 %}<div class="top"><h1 class="name {% if longest <= 9 and not long %}n1{% elif longest <= 14 and not long %}n2{% else %}n3{% endif %}">{{ site.title }}</h1>
+{% if site.description %}<p class="desc">{{ site.description }}</p>
+{% endif %}</div>
+{% if site.cover %}<div class="cover"><img class="at-{{ site.cover.position }}" src="{{ site.cover.url }}" alt="" width="{{ site.cover.width }}" height="{{ site.cover.height }}" fetchpriority="high" decoding="async"></div>
+{% endif %}{% if lead %}{% set item = lead %}{% set sizes = "(max-width: 760px) 100vw, 500px" %}{% set eager = not site.cover %}<article class="folder k0 x0 lead{% if not lead.cover %} bare{% endif %}{% if not posts %} alone{% endif %}">
+{% if lead.tags %}<a class="tab" href="{{ lead.tags[0].url }}"><span>{{ lead.tags[0].name }}</span></a>{% else %}<span class="tab" aria-hidden="true"></span>{% endif %}
+<div class="in"><div><h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+{% include "_more_tags.html" %}</div>
+{% if lead.cover %}<div class="paper"><div class="pic">{% include "_cover.html" %}</div></div>
+{% endif %}</div></article>
+{% endif %}
