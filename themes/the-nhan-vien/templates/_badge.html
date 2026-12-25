@@ -1,0 +1,9 @@
+{# One post as a staff badge. Its tags are the department, on the band at the foot;
+   without a tag the band stays, empty and thin. #}
+<article class="badge"><div class="card">
+{% if item.cover %}<div class="pic">{% include "_cover.html" %}</div>
+{% endif %}<h2><a href="{{ item.url }}">{% include "_title.html" %}</a></h2>
+{% include "_summary.html" %}
+{% include "_meta.html" %}
+<div class="dept">{% include "_tags.html" %}</div>
+</div></article>
