@@ -1,0 +1,8 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Công Sở", vi = "Công Sở" }
+made_for = { en = "Office stories", vi = "Chuyện văn phòng" }
+description = { en = "For stories from the office: the blog's name is the sign on the roof, posts are windows, tags the letter boxes downstairs.", vi = "Cho blog chuyện văn phòng: tên blog là biển trên nóc, mỗi bài là một ô cửa sổ, tag là hòm thư ở tầng trệt." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "8e4ff8a51136ad34b04ff897a30a6039dcff238762d9685a2bf0a893cbd1dad1"

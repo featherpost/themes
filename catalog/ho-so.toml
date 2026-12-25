@@ -1,0 +1,8 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Hồ Sơ", vi = "Hồ Sơ" }
+made_for = { en = "Career advice", vi = "Kinh nghiệm nghề nghiệp" }
+description = { en = "For career advice sorted by topic: posts are stacked folders, the first tag is the tab.", vi = "Cho blog chia sẻ kinh nghiệm nghề nghiệp: mỗi bài là một bìa hồ sơ xếp chồng, tag đầu tiên là tai bìa." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "431ea1c90a323561306199adf6e2d8f66e5178a99fb05be9bef4c074ccb7b5af"

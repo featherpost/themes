@@ -1,0 +1,8 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Lịch Bloc", vi = "Lịch Bloc" }
+made_for = { en = "Working diaries", vi = "Nhật ký đi làm" }
+description = { en = "For working diaries: every post is a leaf of a tear-off calendar, sorted under its month.", vi = "Cho nhật ký đi làm: mỗi bài là một tờ lịch với số ngày thật to, xếp theo tháng." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "0172a43c829505391b98aea08261749428b10818a0d13582603b6a89e306ae55"
