@@ -18,7 +18,7 @@ AREAS = {"nav", "home", "post", "page", "tag", "tags", "search", "about", "error
          "footer", "a11y"}
 PICTURES = {".svg", ".png", ".jpg", ".webp"}
 BASE = {
-    '<html lang="{{ site.language }}">': "the page's language",
+    '<html lang="{{ site.language }}"': "the page's language",  # a class may follow
     'href="#main"': "a link that skips to the content",
     'id="main"': "the target of the skip link",
     "nav.feed": "a link to the feed",

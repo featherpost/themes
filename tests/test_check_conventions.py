@@ -95,6 +95,14 @@ class Conventions(unittest.TestCase):
                 (self.theme / path).unlink()
                 self.assertRefused(path)
 
+    def test_the_readers_choice_may_be_a_class_of_the_page(self):
+        base = (self.theme / "templates/base.html").read_text()
+        plain, choice = '<html lang="{{ site.language }}">', ' class="{{ color_scheme.current }}">'
+        self.write("templates/base.html", base.replace(plain, plain[:-1] + choice))
+        self.assertEqual(check_conventions.check_theme(self.root, "demo"), [])
+        self.write("templates/base.html", base.replace(plain, "<html" + choice))
+        self.assertRefused("the page's language")
+
     def test_base_and_readme(self):
         self.write("templates/base.html", "<html>")
         for message in ("language", "skips to the content", "feed", "nav.about"):
