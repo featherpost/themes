@@ -26,6 +26,10 @@ main{flex:1;display:flex;flex-direction:column}
 .meta{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px;font-weight:600;color:var(--soft)}.kind{padding:0 9px;border:1px solid currentColor;border-radius:99px;font-size:13px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 32px}.actions .meta{margin:0}
 .nav{display:flex;margin-inline:auto -14px}.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;font-weight:650;text-decoration:none}.nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.nav a[aria-current] .icon{stroke-width:3.6}
+/* The light/dark button. A browser without light-dark() has one ground, so no button. */
+.scheme{display:none}.nav a{white-space:nowrap}.nav button{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;border:0;background:none;color:inherit;cursor:pointer}
+@supports (color:oklch(from red l c h)) and (color:light-dark(red,red)){:root.light{color-scheme:light}:root.dark{color-scheme:dark}.scheme{display:flex}:root:not(.dark) .to-light{display:none}}
+@media(prefers-color-scheme:dark){:root:not(.light,.dark) .to-light{display:flex}:root:not(.light,.dark) .to-dark{display:none}}
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding-block:10px}
 .logo{display:grid;place-items:center;flex:none;width:max-content;background:#fff;border-radius:8px;padding:7px}.logo img{width:auto;height:34px;max-width:160px;object-fit:contain}
 .empty{padding:40px 0}.under{margin-bottom:8px}.narrow{max-width:700px}.narrow>p{margin:20px 0}main>.wrap>p+p{margin-top:12px}
@@ -88,3 +92,4 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 @media(max-width:900px){.leaf{grid-template-columns:minmax(0,1fr)}.text{grid-column:1;margin-inline:auto;width:100%}.toc{display:none}.toc-m{display:block;margin-bottom:26px;padding:0 18px;border-radius:var(--r);background:var(--panel)}.toc-m summary{padding:12px 0;font-weight:700;cursor:pointer}.toc-m ol{padding-bottom:12px}}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{margin-inline:-10px auto}.nav a{padding:0 10px}.brand{font-size:21px}.brand.long{font-size:16px}.logo img{height:28px}.top{padding:8px 0 24px}.n1{--n:clamp(40px,13vw,80px)}.n2{--n:clamp(32px,9.4vw,60px)}.n3{--n:clamp(24px,7vw,44px)}.desc{font-size:18px}
 .cover{height:210px}.has-cover .lead{margin-top:-56px}.in,.lead .in{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px 70px}.lead .sum{font-size:17.5px;margin:12px 0}.lead .paper{margin-top:18px}.side{justify-items:start;gap:16px}.side .meta{justify-content:flex-start}.tab{max-width:60%;padding:0 18px}.x1 .tab{left:13%}.x2 .tab{left:26%}.x3 .tab{left:38%}.flat .tab{left:0}.near{grid-template-columns:minmax(0,1fr);gap:8px}.near .newer{grid-column:auto}.s3 b{font-size:24px}}
+@media(max-width:360px){.nav{margin-inline:-7px auto}.nav a{padding:0 7px}}

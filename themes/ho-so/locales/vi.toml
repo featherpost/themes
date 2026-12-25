@@ -4,6 +4,8 @@
 "nav.search" = "Tìm kiếm"
 "nav.feed" = "RSS"
 "nav.menu" = "Menu chính"
+"nav.dark" = "Chuyển sang nền tối"
+"nav.light" = "Chuyển sang nền sáng"
 "search.placeholder" = "Tìm bài viết"
 "home.empty" = "Chưa có bài viết nào."
 "page.newer" = "Bài mới hơn"
