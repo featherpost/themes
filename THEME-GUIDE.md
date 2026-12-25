@@ -58,8 +58,8 @@ wrapped, not cut: `…` only where the full text is one click away.
 ## 3. Templates
 
 - Start from the theme nearest to yours. Partials that do not carry the theme's
-  idea (`_meta`, `_nav_links`, `_neighbours`, `_paging`, `_search_form`,
-  `_summary`, `_tags`, `_title`, `_toc`, `_cover`) **should** stay the same as in
+  idea (`_meta`, `_nav_links`, `_neighbours`, `_paging`, `_scheme_button`,
+  `_search_form`, `_summary`, `_tags`, `_title`, `_toc`, `_cover`) **should** stay the same as in
   the other themes, so a fix can be carried over. A fix in one of them **should**
   reach every theme that has it.
 - Partials are named `_lowercase_words.html`. **[T]** One partial, one purpose.
@@ -121,7 +121,10 @@ Owners keep their habits between themes, so these keys always mean the same:
   `oklch(from …)`, its lightness clamped, so that any pick stays readable. Before
   that, give fixed colours for browsers without it.
 - **Dark mode must** exist, with `color-scheme` and `light-dark()`. **[T]** It
-  follows the reader's device; no switch, since a theme has no script.
+  follows the reader's device until the reader presses the light/dark button at
+  the end of the menu (`_scheme_button.html`). Featherpost keeps the choice and
+  gives it back as `color_scheme.current`; `base.html` puts it on `<html>` as a
+  class. Older servers do not have the variable: test `color_scheme is defined`.
 - **Fonts.** Post titles use `--font-heading` and post text `--font-body`, with a
   fallback; post text is sized by `--font-scale`. **[T]** The theme's own font is
   for the interface and the blog's name. At most two families, WOFF2, split into

@@ -27,7 +27,7 @@ and pass the upload. This repository's checks exist for such gaps.
 | 1 | Load nothing from another site: pictures, fonts, styles, `preconnect` | It reveals the reader's IP address and the page read | Yes |
 | 2 | No script, `on…=`, `javascript:`, frame, `<object>` or `<embed>` | Themes run no code | Yes |
 | 3 | No `<base>`, `<meta http-equiv>`, `ping` or `formaction` | They redirect or track readers | Yes |
-| 4 | One kind of form: the search, `GET` to `nav.search`. No password, email, phone or file field | A theme never asks for personal data | Yes |
+| 4 | Two forms: the search, `GET` to `nav.search`, and the light/dark button, `POST` to `color_scheme.action`, which holds only the hidden `back` (`color_scheme.back`) and buttons named `scheme` with the value `light` or `dark`. No `form=` attribute. No password, email, phone or file field | A theme never asks for personal data | Yes |
 | 5 | `\|safe` only on `post.body_html`; never turn `autoescape` off | Anything else could carry markup | Yes |
 | 6 | Quote every attribute that holds `{{ … }}` | Escaping does not cover spaces | Yes |
 | 7 | In `<style>` and `style=`, only `color` options or values written in the template | Escaping does not protect CSS | Partly |
