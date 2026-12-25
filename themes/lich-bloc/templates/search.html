@@ -4,7 +4,7 @@
 <h1 class="big">{{ t('search.title') }}</h1>
 {% set value = query %}{% include "_search_form.html" %}
 {% if query and total %}<p class="under">{{ t('search.heading', q=query) }}: {% if total == 1 %}{{ t('search.count_one') }}{% else %}{{ t('search.count', n=total) }}{% endif %}</p>
-{% include "_leaves.html" %}
+{% set flat = true %}{% include "_leaves.html" %}
 {% include "_paging.html" %}
 {% elif query %}<p class="under">{{ t('search.none', q=query) }}</p>
 <p>{{ t('search.none_hint') }}</p>
