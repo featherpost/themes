@@ -8,10 +8,16 @@ Theme cho [Featherpost](https://github.com/featherpost/featherpost), mỗi thư 
 |---|---|---|
 | [`phuot`](themes/phuot/) | Blog du lịch, đi phượt | Tên blog viết cọ trên ảnh bìa, đường mòn nối các bài, tag là sticker |
 | [`bep`](themes/bep/) | Blog ngành F&B | Bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa |
+| [`the-nhan-vien`](themes/the-nhan-vien/) | Blog chuyện đi làm | Mỗi bài là một chiếc thẻ nhân viên đeo dây, tag là tên phòng ban ở chân thẻ |
+| [`ho-so`](themes/ho-so/) | Blog kinh nghiệm nghề nghiệp | Mỗi bài là một bìa hồ sơ xếp chồng, tag đầu tiên là tai bìa |
+| [`cong-so`](themes/cong-so/) | Blog chuyện văn phòng | Tên blog là biển trên nóc, mỗi bài là một ô cửa sổ, tag là hòm thư |
+| [`lich-bloc`](themes/lich-bloc/) | Nhật ký đi làm | Mỗi bài là một tờ lịch với số ngày thật to, xếp theo tháng |
 
-![Phượt](themes/phuot/assets/screenshot.png)
-
-![Bếp](themes/bep/assets/screenshot.png)
+| | |
+|---|---|
+| ![Phượt](themes/phuot/assets/screenshot.png) | ![Bếp](themes/bep/assets/screenshot.png) |
+| ![Thẻ Nhân Viên](themes/the-nhan-vien/assets/screenshot.png) | ![Hồ Sơ](themes/ho-so/assets/screenshot.png) |
+| ![Công Sở](themes/cong-so/assets/screenshot.png) | ![Lịch Bloc](themes/lich-bloc/assets/screenshot.png) |
 
 ## Cài
 
