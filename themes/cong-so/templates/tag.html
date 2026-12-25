@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ tag.name }} | {{ site.title }}{% endblock %}
+{% block content %}<div class="wall">
+<h1 class="big">{{ t('tag.title', name=tag.name) }}</h1>
+<p class="under"><a href="{{ nav.tags }}">{{ t('tags.see_all') }}</a></p>
+{% include "_floors.html" %}
+{% include "_paging.html" %}
+</div>{% endblock %}

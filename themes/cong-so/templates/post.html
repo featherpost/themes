@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ site.title }}{% endblock %}
+{% block meta -%}
+{% if post.summary %}<meta name="description" content="{{ post.summary }}">
+<meta property="og:description" content="{{ post.summary }}">
+{% elif site.description %}<meta name="description" content="{{ site.description }}">
+<meta property="og:description" content="{{ site.description }}">
+{% endif %}<meta property="og:title" content="{{ post.title }}">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ post.published_at|iso }}">
+{%- if post.cover %}
+<meta property="og:image" content="{{ post.cover.share_url }}">
+{%- endif %}
+{%- endblock %}
+{% block canonical %}{% if not preview %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}{% set item = post %}{% set toc = options.show_toc and post.outline|length >= 2 %}
+<article class="sheet">
+{% if post.cover %}<div class="pic"><img src="{{ post.cover.url }}" alt="{{ post.cover.alt }}" width="{{ post.cover.width }}" height="{{ post.cover.height }}"{% if post.cover.srcset %} srcset="{{ post.cover.srcset }}" sizes="(max-width: 1160px) 100vw, 1100px"{% endif %} loading="eager" fetchpriority="high" decoding="async"></div>
+{% endif %}{% if preview %}<p class="preview-banner" role="note">{{ t('preview.banner') }}</p>
+{% endif %}<h1>{{ post.title }}</h1>
+{% if post.summary and not post.html %}<p class="sum">{{ post.summary }}</p>
+{% endif %}{% include "_meta.html" %}
+{% include "_tags.html" %}
+<div class="cols{% if not toc %} no-toc{% endif %}{% if post.html %} framed{% endif %}">
+{% if toc %}<aside class="toc"><h2>{{ t('post.toc') }}</h2>
+{% include "_toc.html" %}</aside>
+{% endif %}<div class="text">
+{% if toc %}<details class="toc-m">
+<summary>{{ t('post.toc') }}</summary>
+{% include "_toc.html" %}
+</details>
+{% endif %}<div class="prose">
+{# body_html is sanitised by the server (an HTML post: its frame markup). #}
+{{ post.body_html|safe }}
+</div>
+{% if post.html %}<p class="open-full"><a href="{{ post.html.url }}">{{ t('post.fullscreen') }}</a></p>
+{% endif %}</div></div></article>
+{% if older or newer %}<div class="wall next">{% include "_neighbours.html" %}</div>{% endif %}{% endblock %}

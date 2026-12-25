@@ -1,0 +1,4 @@
+{# Letter boxes, one for each tag. #}
+<ul class="keys">
+{% for tag in tags %}<li><a href="{{ tag.url }}"><b>{{ tag.name }}</b> <span>{% if tag.count == 1 %}{{ t('tag.posts_one') }}{% else %}{{ t('tag.posts', n=tag.count) }}{% endif %}</span></a></li>
+{% endfor %}</ul>

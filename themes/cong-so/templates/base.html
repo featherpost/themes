@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+{% block meta -%}
+{% if site.description %}<meta name="description" content="{{ site.description }}">
+<meta property="og:description" content="{{ site.description }}">
+{% endif %}<meta property="og:title" content="{{ site.title }}">
+<meta property="og:type" content="website">
+{%- endblock %}
+{% block canonical %}<meta property="og:url" content="{{ canonical }}">
+<link rel="canonical" href="{{ canonical }}">
+{% endblock %}<meta property="og:site_name" content="{{ site.title }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ nav.feed }}">
+{% if site.icon %}<link rel="icon" type="{{ site.icon.type }}" href="{{ site.icon.url }}">
+<link rel="apple-touch-icon" href="{{ site.icon.url }}">
+{% else %}<link rel="icon" type="image/svg+xml" href="{{ asset_url('icon.svg') }}">
+{% endif %}<link rel="stylesheet" href="{{ asset_url('style.css') }}">
+{# The two colours every other colour comes from (style.css). Safe inside
+   <style>: a set's colours are written here, a colour option is always a
+   checked #rrggbb. #}
+{% set sets = {'bac-ha': ['#7fbcae', '#e4572e'], 'vang': ['#efc05a', '#2f7a4d'], 'hong': ['#eda9a0', '#0f6d78'], 'troi': ['#8db9e0', '#c9303a'], 'xam': ['#b3b5b2', '#d9601a']} %}
+{% if options.palette in sets %}{% set colours = sets[options.palette] %}{% else %}{% set colours = [options.main, options.accent] %}{% endif %}
+<style>:root{--main:{{ colours[0] }};--accent:{{ colours[1] }}}</style>
+</head>
+<body{% if not options.show_sky %} class="clear"{% endif %}>
+<a class="skip" href="#main">{{ t('a11y.skip') }}</a>
+{% block header %}{% include "_header.html" %}{% endblock %}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot"><div class="wrap">
+<p>© {{ year }} {{ site.title }}</p>
+<p>{{ t('footer.powered') }} <a href="https://github.com/featherpost/featherpost">Featherpost</a></p>
+<p><a href="{{ nav.feed }}">{{ t('nav.feed') }}</a></p>
+</div></footer>
+</body>
+</html>

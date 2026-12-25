@@ -1,0 +1,5 @@
+{# Three windows on each floor. #}
+{% set sizes = "(max-width: 760px) 100vw, 350px" %}{% set eager = false %}{% set wide = false %}{% for row in posts|batch(3) %}<div class="floor">
+{% for item in row %}{% include "_window.html" %}
+{% endfor %}</div>
+{% endfor %}

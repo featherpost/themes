@@ -1,0 +1,4 @@
+<header class="sky low"><div class="bar"><div class="wrap"><a class="brand{% if site.title|length > 30 %} long{% endif %}" href="{{ nav.home }}">{% if site.logo %}<span class="logo"><img src="{{ site.logo.url }}" alt="" width="{{ site.logo.width }}" height="{{ site.logo.height }}"></span>{% endif %}<span>{{ site.title }}</span></a>
+<nav class="nav" aria-label="{{ t('nav.menu') }}">
+{% include "_nav_links.html" %}
+</nav></div></div><div class="roof"></div></header>
