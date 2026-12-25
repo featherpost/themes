@@ -12,9 +12,21 @@
 @font-face{font-family:"Bricolage Grotesque";font-weight:400 800;font-display:swap;src:url(fonts/bricolage-grotesque-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:"Protest Revolution";font-display:swap;src:url(fonts/protest-revolution-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
 @font-face{font-family:"Protest Revolution";font-display:swap;src:url(fonts/protest-revolution-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Archivo";font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Big Shoulders Display";font-weight:700 900;font-display:swap;src:url(fonts/big-shoulders-display-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Big Shoulders Display";font-weight:700 900;font-display:swap;src:url(fonts/big-shoulders-display-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Phudu";font-weight:500 900;font-display:swap;src:url(fonts/phudu-latin.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F}
+@font-face{font-family:"Phudu";font-weight:500 900;font-display:swap;src:url(fonts/phudu-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
 .name{font-family:Literata,serif;font-weight:600}
 .name-bep{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em}
 .name-phuot{font-family:"Protest Revolution",cursive;font-weight:400}
+.name-the-nhan-vien{font-family:Archivo,sans-serif;font-weight:850;font-stretch:125%;letter-spacing:-.03em}
+.name-ho-so{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.03em}
+.name-cong-so{font-family:"Big Shoulders Display",sans-serif;font-weight:800}
+.name-lich-bloc{font-family:Phudu,sans-serif;font-weight:800}
 
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1d22);--ink:light-dark(#20242c,#eceef2);--soft:light-dark(#586070,#a9b0bd);--line:light-dark(#dfe2e8,#373b44);--hover:light-dark(#eef1f6,#272a31);--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box}

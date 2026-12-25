@@ -1,0 +1,8 @@
+# What the theme store shows. See CONTRIBUTING.md, "The theme store".
+title = { en = "Thẻ Nhân Viên", vi = "Thẻ Nhân Viên" }
+made_for = { en = "Working life stories", vi = "Chuyện đi làm" }
+description = { en = "For blogs about working life: every post is a staff badge on its strap, its tags the department at the foot.", vi = "Cho blog kể chuyện đi làm: mỗi bài là một chiếc thẻ nhân viên đeo dây, tag là tên phòng ban ở chân thẻ." }
+
+[[versions]]
+version = "1.0.0"
+sha256 = "3105e13f7b24e2503bfa20dc4397ce8f72a8e700c24578e311be02611c50ae36"
