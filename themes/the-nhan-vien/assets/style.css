@@ -27,7 +27,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}:is(.she
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);color:var(--text);padding:10px 16px}
 .icon{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
-main{flex:1}
+main{flex:1;display:flex;flex-direction:column}main>.board{flex:1}
 /* Header and menu */
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding-block:10px;position:relative;z-index:2}
 .nav{display:flex;margin-inline:-14px}.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;font-weight:650;text-decoration:none}.nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.nav a[aria-current] .icon{stroke-width:3.6}
