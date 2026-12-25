@@ -59,9 +59,9 @@ wrapped, not cut: `…` only where the full text is one click away.
 
 - Start from the theme nearest to yours. Partials that do not carry the theme's
   idea (`_meta`, `_nav_links`, `_neighbours`, `_paging`, `_scheme_button`,
-  `_search_form`, `_summary`, `_tags`, `_title`, `_toc`, `_cover`) **should** stay the same as in
-  the other themes, so a fix can be carried over. A fix in one of them **should**
-  reach every theme that has it.
+  `_search_form`, `_summary`, `_tags`, `_title`, `_toc`, `_cover`) **should** stay
+  the same as in the other themes, so a fix can be carried over. A fix in one of
+  them **should** reach every theme that has it.
 - Partials are named `_lowercase_words.html`. **[T]** One partial, one purpose.
   The theme's own parts are named after its idea: `_ticket`, `_stop`.
 - `about.html` **must** exist, although the contract makes it optional. **[T]**
