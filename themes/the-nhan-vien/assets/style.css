@@ -31,6 +31,10 @@ main{flex:1;display:flex;flex-direction:column}main>.board{flex:1}
 /* Header and menu */
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding-block:10px;position:relative;z-index:2}
 .nav{display:flex;margin-inline:-14px}.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;font-weight:650;text-decoration:none}.nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.nav a[aria-current] .icon{stroke-width:3.6}
+/* The light/dark button. A browser without light-dark() has one ground, so no button. */
+.scheme{display:none}.nav a{white-space:nowrap}.nav button{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;border:0;background:none;color:inherit;cursor:pointer}
+@supports (color:oklch(from red l c h)) and (color:light-dark(red,red)){:root.light{color-scheme:light}:root.dark{color-scheme:dark}.scheme{display:flex}:root:not(.dark) .to-light{display:none}}
+@media(prefers-color-scheme:dark){:root:not(.light,.dark) .to-light{display:flex}:root:not(.light,.dark) .to-dark{display:none}}
 .brand{display:flex;align-items:center;gap:14px;min-height:48px;font:850 26px/1.15 var(--ui);font-stretch:125%;letter-spacing:-.03em;text-decoration:none;min-width:0;overflow-wrap:anywhere}
 .logo{display:grid;place-items:center;flex:none;width:max-content;background:#fff;border-radius:10px;padding:7px}.logo img{width:auto;height:34px;max-width:160px;object-fit:contain}
 .brand.long{font-size:19px}
@@ -102,3 +106,4 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 .lead{margin-top:22px}.lead .badge{--s:52px}.lead .card{--in:22px}.lead .dept a{font-size:20px}
 .rack{flex-direction:column;align-items:stretch;margin-top:52px}.rack+.rack{margin-top:0;border-top:0}.rack .badge.badge{--s:56px}.rack .card{--in:22px}.rack h2{font-size:24px}
 .sheet{margin-top:14px;border-radius:16px}.sheet .sum{font-size:18px}.near{grid-template-columns:minmax(0,1fr)}.near .newer{grid-column:auto}.board{margin-top:60px;padding:38px 0 44px}.foot{margin-top:60px}.s3 b{font-size:24px}}
+@media(max-width:360px){.nav{margin-inline:-7px}.nav a{padding:0 7px}}
