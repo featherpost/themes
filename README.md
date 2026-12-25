@@ -8,10 +8,16 @@ Themes for [Featherpost](https://github.com/featherpost/featherpost). Each folde
 |---|---|---|
 | [`phuot`](themes/phuot/) | Travel and road trip blogs | The blog's name brushed over the cover, a trail linking the posts, tags as stickers |
 | [`bep`](themes/bep/) | Food and drink blogs | New posts as order tickets, older ones as a menu, tags as plates |
+| [`the-nhan-vien`](themes/the-nhan-vien/) | Blogs about working life | Every post is a staff badge on its strap, tags the department at the foot |
+| [`ho-so`](themes/ho-so/) | Career advice blogs | Posts as stacked folders, the first tag is the tab |
+| [`cong-so`](themes/cong-so/) | Office story blogs | The blog's name as the sign on the roof, posts as windows, tags as letter boxes |
+| [`lich-bloc`](themes/lich-bloc/) | Working diaries | Every post is a leaf of a tear-off calendar, sorted under its month |
 
-![Phượt](themes/phuot/assets/screenshot.png)
-
-![Bếp](themes/bep/assets/screenshot.png)
+| | |
+|---|---|
+| ![Phượt](themes/phuot/assets/screenshot.png) | ![Bếp](themes/bep/assets/screenshot.png) |
+| ![Thẻ Nhân Viên](themes/the-nhan-vien/assets/screenshot.png) | ![Hồ Sơ](themes/ho-so/assets/screenshot.png) |
+| ![Công Sở](themes/cong-so/assets/screenshot.png) | ![Lịch Bloc](themes/lich-bloc/assets/screenshot.png) |
 
 ## Install
 
