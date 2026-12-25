@@ -1,0 +1,10 @@
+{# One post as a folder. The first tag is on the tab; without a tag the tab is short
+   and empty. `k` picks the colour, `x` the place of the tab. #}
+<article class="folder k{{ k }} x{{ x }}">
+{% if item.tags %}<a class="tab" href="{{ item.tags[0].url }}"><span>{{ item.tags[0].name }}</span></a>{% else %}<span class="tab" aria-hidden="true"></span>{% endif %}
+<div class="in"><div><h2><a href="{{ item.url }}">{% include "_title.html" %}</a></h2>
+{% include "_summary.html" %}
+{% include "_more_tags.html" %}</div>
+<div class="side">{% include "_meta.html" %}
+{% if item.cover %}<div class="pic">{% include "_cover.html" %}</div>
+{% endif %}</div></div></article>

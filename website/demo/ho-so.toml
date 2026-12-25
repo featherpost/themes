@@ -1,0 +1,16 @@
+# The blog on the website's pictures of this theme (scripts/shoot_site.py).
+title = "Chuyện Đi Làm"
+description = "Việc đầu tiên, sếp cũ, những lần nghỉ việc và mấy điều không ai dạy."
+posts = ["Tuần đầu làm quản lý, tôi không biết phải làm gì", "Xin tăng lương lần đầu và bị từ chối", "Nghỉ việc khi chưa có chỗ mới", "Buổi phỏng vấn kéo dài mười một phút", "Người sếp dạy tôi viết email"]
+
+[[photos]]
+file = "ho-so.webp"
+author = "Featherpost"
+source = "https://github.com/featherpost/themes"
+license = "AGPL-3.0-only"
+
+[[photos]]
+file = "ho-so-post.webp"
+author = "Featherpost"
+source = "https://github.com/featherpost/themes"
+license = "AGPL-3.0-only"

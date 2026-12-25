@@ -1,0 +1,1 @@
+<p class="meta"><time datetime="{{ item.published_at|iso }}">{{ item.published_at|date }}</time><span>{{ t('post.minutes', n=item.reading_minutes) }}</span>{% if item.kind == 'html' %}<span class="kind">{{ t('post.html_kind') }}</span>{% endif %}</p>

@@ -1,0 +1,2 @@
+{# The tags after the first, which is on the tab. #}
+{% if item.tags|length > 1 %}<p class="tags more">{% for tag in item.tags[1:] %}<a href="{{ tag.url }}">{{ tag.name }}</a>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
