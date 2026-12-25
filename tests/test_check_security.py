@@ -75,6 +75,40 @@ class Templates(unittest.TestCase):
             '<input type="password">', '<input type="EMAIL">', '<button formaction="/x">x</button>',
         )
 
+    def test_the_light_dark_form_sends_only_the_choice(self):
+        form = '<form action="{{ color_scheme.action }}" method="post">%s</form>'
+        back = '<input type="hidden" name="back" value="{{ color_scheme.back }}">'
+        self.assertAllowed(
+            form % (back + '<button name="scheme" value="dark" aria-label="{{ t(\'scheme.dark\') }}"><svg></svg></button>'
+                    '{% if x %}<button type="submit" name="scheme" value="light">x</button>{% endif %}'),
+            '<form action="/color-scheme" method="post"><input type="hidden" name="back" value="/search?q=a"></form>',
+        )
+        self.assertRefused(
+            # Another method or address.
+            '<form action="{{ color_scheme.action }}"></form>',
+            '<form action="{{ color_scheme.action }}" method="get"></form>',
+            '<form action="{{ color_scheme.action }}x" method="post"></form>',
+            '<form action="{{ color_scheme.back }}" method="post"></form>',
+            '<form action="/color-scheme/x" method="post"></form>',
+            # Something the reader types or picks.
+            form % '<input name="back">', form % '<input type="text" name="back" value="{{ color_scheme.back }}">',
+            form % "<textarea></textarea>", form % "<select></select>",
+            form % '<input type="checkbox" name="scheme" value="dark">',
+            # Something else about the reader or the blog.
+            form % '<input type="hidden" name="q" value="{{ color_scheme.back }}">',
+            form % '<input type="hidden" name="back" value="{{ query }}">',
+            form % '<input type="hidden" name="back" value="//x.example/">',
+            form % '<input type="hidden" name="back" value="https://x.example/">',
+            form % '<input type="hidden" name="back" value="/{{ query }}">',
+            # A button that does something else.
+            form % "<button>x</button>", form % '<button name="scheme" value="{{ query }}">x</button>',
+            form % '<button type="button" name="scheme" value="dark">x</button>',
+            form % '<button name="other" value="dark">x</button>',
+            # Fields that a browser adds to the form from elsewhere.
+            form % back + '<input name="x" form="f">', form % '<form action="{{ nav.search }}"><input name="q"></form>',
+            '<form action="{{ color_scheme.action }}" method="post">' + back,
+        )
+
     def test_escaping(self):
         self.assertRefused(
             "{{ site.title|safe }}", "{{ post.title | safe }}", "{{ query|upper|safe }}",
