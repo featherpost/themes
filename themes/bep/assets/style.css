@@ -87,9 +87,11 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 .framed .fp-html-frame{border:1px solid var(--line)}.prose :is(h2,h3,h4){scroll-margin-top:76px}
 @media(max-width:1000px){.post{grid-template-columns:minmax(0,700px);justify-content:center}.toc.ticket{display:none}.toc-m{display:block;background:var(--steel);border-radius:4px;padding:0 18px;margin-bottom:28px}.toc-m summary{padding:13px 0;font-weight:700;cursor:pointer}.toc-m ol{padding-bottom:12px}}
 @media(max-width:860px){.menu{grid-template-columns:1fr}.tickets{gap:16px}}
-@media(max-width:760px){.tickets{grid-template-columns:1fr;gap:24px}.wrap{width:calc(100% - 32px)}.nav .wrap{justify-content:space-between;gap:0;width:100%;padding:0 4px}.nav a{padding:0 14px}
+@media(max-width:760px){.tickets{grid-template-columns:1fr;gap:24px}.wrap{width:calc(100% - 32px)}.nav .wrap{flex-wrap:wrap;justify-content:space-between;gap:0;width:100%;padding:0 4px}.nav a{padding:0 14px}
 .cover img{height:210px}.home:not(.bare):not(.no-logo) .brand{margin-top:-62px}.home .coaster{width:112px;height:112px;padding:22px;border-width:4px}.desc{font-size:16px;margin-top:8px}.mast{padding-bottom:18px}.name{font-size:26px}.home .name{font-size:clamp(36px,12vw,48px)}.home .name-small{font-size:clamp(28px,9vw,36px)!important}.coaster{width:48px;height:48px;padding:9px}.mast:not(.home) .brand{padding-top:12px}.mast:not(.home){padding-bottom:10px}
 .lead{grid-template-columns:1fr;gap:20px;padding-block:20px 36px}.lead .pic{order:-1}.lead .sum,.post-head .sum{font-size:18px;margin:12px 0}.tickets::before{left:-8px;right:-8px}.pass{padding:28px 0 40px}.sec{font-size:27px}.block{margin-top:48px}.menu{gap:28px}.thumb{width:72px;height:72px}.dish{gap:14px}.line :is(h2,h3){font-size:18px}
 .plates,.cloud-page .plates{gap:20px}.s1{--d:60px}.s2{--d:72px}.s3,.cloud-page .s3{--d:92px}.s4,.cloud-page .s4{--d:118px}.s5,.cloud-page .s5{--d:150px}
 .big{margin-top:32px}.post-head,.post-head.no-cover{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}.near{grid-template-columns:1fr}.near .newer{grid-column:auto}.prose{font-size:calc(18px*var(--font-scale,1))}}
+/* With the portfolio and the About page: one line on a phone. */
+@media(max-width:430px){.nav:has(a:nth-of-type(5)) a{padding:0 7px}}
 @media(max-width:360px){.nav a{padding:0 7px}}

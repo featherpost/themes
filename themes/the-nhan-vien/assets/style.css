@@ -101,9 +101,11 @@ mark{background:var(--mark);color:inherit;padding:0 2px}
 .foot{margin-top:88px;padding:26px 0 34px;background:var(--foot);color:#fff;font-size:15px}main:has(.board)+.foot{margin-top:0;padding-top:0}.foot .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px}.foot p{margin:0}.foot a{display:inline-block;padding:3px 0}
 /* Small screens */
 @media(max-width:1000px){.post{grid-template-columns:minmax(0,760px);justify-content:center}.post .sheet{grid-column:1}.side{display:none}.facts-m{display:block}.toc-m{display:block;margin-top:24px;padding:0 18px;border-radius:12px;background:var(--panel)}.toc-m summary{padding:12px 0;font-weight:750;cursor:pointer}.toc-m ol{padding-bottom:12px}.rack{gap:0 20px}.rack .badge{flex-basis:calc((100% - 40px)/3)}.rack .card{--in:16px}.rack h2{font-size:21px}.hero>.wrap{grid-template-columns:minmax(0,1fr) 44%;gap:0 32px}.n3{--n:4.1vw}.n4{--n:3.3vw}}
-@media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{margin-inline:-10px}.nav a{padding:0 10px}.brand{font-size:21px}.brand.long{font-size:15px}.logo img{height:28px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{flex-wrap:wrap;margin-inline:-10px}.nav a{padding:0 10px}.brand{font-size:21px}.brand.long{font-size:15px}.logo img{height:28px}
 .hero{margin-top:0;padding-top:0}.hero>.wrap{grid-template-columns:minmax(0,1fr)}.has-cover{--cover:200px}.cover{position:static}.who,.has-cover .who{padding-top:22px}.n1{--n:clamp(40px,13.4vw,84px)}.n2{--n:clamp(34px,10.4vw,68px)}.n3{--n:clamp(26px,7.6vw,50px)}.n4{--n:clamp(24px,6.6vw,40px)}.desc{margin-top:12px;font-size:18px}
 .lead{margin-top:22px}.lead .badge{--s:52px}.lead .card{--in:22px}.lead .dept a{font-size:20px}
 .rack{flex-direction:column;align-items:stretch;margin-top:52px}.rack+.rack{margin-top:0;border-top:0}.rack .badge.badge{--s:56px}.rack .card{--in:22px}.rack h2{font-size:24px}
 .sheet{margin-top:14px;border-radius:16px}.sheet .sum{font-size:18px}.near{grid-template-columns:minmax(0,1fr)}.near .newer{grid-column:auto}.board{margin-top:60px;padding:38px 0 44px}.foot{margin-top:60px}.s3 b{font-size:24px}}
+/* With the portfolio and the About page: one line on a phone. */
+@media(max-width:430px){.nav:has(a:nth-of-type(5)){margin-inline:-7px}.nav:has(a:nth-of-type(5)) a{padding:0 7px}}
 @media(max-width:360px){.nav{margin-inline:-7px}.nav a{padding:0 7px}}
