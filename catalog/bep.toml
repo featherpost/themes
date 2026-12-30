@@ -4,6 +4,10 @@ made_for = { en = "Food and drink", vi = "Đồ ăn, quán xá" }
 description = { en = "For food and drink blogs: new posts as order tickets, older ones as a menu, tags as plates.", vi = "Cho blog ngành F&B: bài mới là phiếu order, bài cũ hơn là thực đơn, tag là những chiếc đĩa." }
 
 [[versions]]
+version = "1.1.0"
+sha256 = "2bf76726f348ebbd4aac2589d03c8111187c0d1c41868a8bdada790c6f5bd7cd"
+
+[[versions]]
 version = "1.0.3"
 sha256 = "c1016c30b4e3663a40ead29faa9bf0a7c8920824aca8b01ec039247d4e828a9a"
 
