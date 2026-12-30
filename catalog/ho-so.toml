@@ -4,5 +4,9 @@ made_for = { en = "Career advice", vi = "Kinh nghiệm nghề nghiệp" }
 description = { en = "For career advice sorted by topic: posts are stacked folders, the first tag is the tab.", vi = "Cho blog chia sẻ kinh nghiệm nghề nghiệp: mỗi bài là một bìa hồ sơ xếp chồng, tag đầu tiên là tai bìa." }
 
 [[versions]]
+version = "1.1.0"
+sha256 = "7aa7d5209f6921b284f6d4a0d99e9e46b4cb2f973a80e8c57eb8cf7b34f77cea"
+
+[[versions]]
 version = "1.0.0"
 sha256 = "431ea1c90a323561306199adf6e2d8f66e5178a99fb05be9bef4c074ccb7b5af"
